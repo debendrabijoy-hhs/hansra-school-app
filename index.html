@@ -48,7 +48,7 @@
 <div id="detail" aria-hidden="true"><div class="bar"><button id="detailBack">‹</button><strong id="detailTitle">Services</strong></div><div class="detailbody"><div class="linklist" id="detailLinks"></div></div></div>
 <div id="viewer" aria-hidden="true"><div class="bar"><button id="backBtn">‹</button><button id="homeBtn">⌂</button><strong id="viewTitle">School Service</strong><button id="reloadBtn">↻</button></div><div class="framewrap"><iframe id="siteFrame" title="School service" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="viewer-note"><span id="viewerHint">If the provider blocks in-app display, its page may not load in this viewer.</span><a class="btn" id="externalBtn" href="#" target="_blank" rel="noopener">Open Link</a></div></div>
 <div id="chat" aria-hidden="true"><div class="bar"><button id="chatBack">‹</button><strong>HHS Direct Chat</strong></div><div class="detailbody"><div class="panel"><span class="tag">EMAIL VERIFICATION REQUIRED</span><h2 style="font-size:18px;margin:12px 0 5px">Chat with School Admin</h2><p class="muted">Enter your name and email. An OTP will be sent to your email before chat access is granted.</p><label for="chatName">Your name</label><input id="chatName" class="field" autocomplete="name" placeholder="Full name"><label for="chatEmail">Email address</label><input id="chatEmail" class="field" type="email" autocomplete="email" placeholder="name@example.com"><button class="btn" id="chatSetupBtn">Send Email OTP</button>
-<div id="otpArea" class="hidden"><label for="chatOtp">6-digit email OTP</label><input id="chatOtp" class="field" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter OTP"><button class="btn" id="verifyOtpBtn">Verify OTP</button></div>
+<div id="otpArea" class="hidden"><label for="chatOtp">Email OTP</label><input id="chatOtp" class="field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Enter OTP"><button class="btn" id="verifyOtpBtn">Verify OTP</button></div>
 <div id="chatRoom" class="hidden"><div id="chatAdminTools" class="hidden"><label for="chatStudentSelect">Select student conversation</label><select id="chatStudentSelect" class="field"><option value="">Choose a student</option></select></div><div id="chatMessages" style="background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:160px;max-height:45vh;overflow:auto;margin:12px 0"></div><label for="chatMessageInput">Your message</label><textarea id="chatMessageInput" class="field" rows="3" placeholder="Type your message..."></textarea><button class="btn" id="sendChatMessageBtn">Send Message</button></div>
 <p class="muted" id="chatStatus">Enter your name and email. Verify the OTP sent to your email to start chatting with School Admin.</p></div></div></div>
 <script>
@@ -143,7 +143,7 @@ let installPrompt;const installBtn=document.getElementById('installBtn');const s
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://xmuhtezplercmdveqgtt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_PzNWX59_lpqmbszlNAwyKQ_nc1ngaS9';
-const ADMIN_EMAIL='hansrahs@gmail.com';
+const ADMIN_EMAIL='debendrabijoy@gmail.com';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null, currentName='', chatChannel=null, selectedStudentId='';
 const $=id=>document.getElementById(id);
@@ -181,11 +181,11 @@ $('chatSetupBtn').onclick=async()=>{
  const {error}=await supabase.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,data:{full_name:n}}});
  $('chatSetupBtn').disabled=false;
  if(error){status('OTP could not be sent: '+error.message+'. Check Supabase Email OTP and SMTP settings.');return}
- show('otpArea',true);status('A verification code has been sent to '+e+'. Enter the 6-digit code below.');
+ show('otpArea',true);status('A verification code has been sent to '+e+'. Enter the verification code below.');
 };
 $('verifyOtpBtn').onclick=async()=>{
  const email=$('chatEmail').value.trim().toLowerCase(),token=$('chatOtp').value.trim();
- if(!/^\d{6}$/.test(token)){status('Enter the 6-digit OTP from your email.');return}
+ if(!/^\d{6,10}$/.test(token)){status('Enter the numeric OTP from your email (6–10 digits).');return}
  $('verifyOtpBtn').disabled=true;const {data,error}=await supabase.auth.verifyOtp({email,token,type:'email'});$('verifyOtpBtn').disabled=false;
  if(error){status('OTP verification failed: '+error.message);return}
  currentUser=data.user;currentName=currentName||data.user.user_metadata?.full_name||'Student';
