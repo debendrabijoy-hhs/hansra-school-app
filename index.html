@@ -47,7 +47,10 @@
 <section class="info"><strong>Mobile-friendly school services</strong><p>Each service opens in the app viewer where the provider permits embedding. Some government and Google Apps Script pages may block embedded display; the app cannot override that security restriction.</p><div class="actions"><button class="btn" id="installBtn" hidden>Install App</button><button class="btn secondary" id="shareAppBtn" hidden>Share App</button></div></section><footer>© HANSRA HIGH SCHOOL · Official Mobile App</footer></main></div>
 <div id="detail" aria-hidden="true"><div class="bar"><button id="detailBack">‹</button><strong id="detailTitle">Services</strong></div><div class="detailbody"><div class="linklist" id="detailLinks"></div></div></div>
 <div id="viewer" aria-hidden="true"><div class="bar"><button id="backBtn">‹</button><button id="homeBtn">⌂</button><strong id="viewTitle">School Service</strong><button id="reloadBtn">↻</button></div><div class="framewrap"><iframe id="siteFrame" title="School service" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="viewer-note"><span id="viewerHint">If the provider blocks in-app display, its page may not load in this viewer.</span><a class="btn" id="externalBtn" href="#" target="_blank" rel="noopener">Open Link</a></div></div>
-<div id="chat" aria-hidden="true"><div class="bar"><button id="chatBack">‹</button><strong>HHS Direct Chat</strong></div><div class="detailbody"><div class="panel"><span class="tag">EMAIL VERIFICATION REQUIRED</span><h2 style="font-size:18px;margin:12px 0 5px">Chat with School Admin</h2><p class="muted">Enter your name and email. An OTP will be sent to your email before chat access is granted.</p><label for="chatName">Your name</label><input id="chatName" class="field" autocomplete="name" placeholder="Full name"><label for="chatEmail">Email address</label><input id="chatEmail" class="field" type="email" autocomplete="email" placeholder="name@example.com"><button class="btn" id="chatSetupBtn">Continue to Email Verification</button><p class="muted" id="chatStatus">Chat authentication is not activated yet. Supabase project credentials and SMTP configuration must be added before OTP can be sent. No email or message will be collected by this preview.</p></div></div></div>
+<div id="chat" aria-hidden="true"><div class="bar"><button id="chatBack">‹</button><strong>HHS Direct Chat</strong></div><div class="detailbody"><div class="panel"><span class="tag">EMAIL VERIFICATION REQUIRED</span><h2 style="font-size:18px;margin:12px 0 5px">Chat with School Admin</h2><p class="muted">Enter your name and email. An OTP will be sent to your email before chat access is granted.</p><label for="chatName">Your name</label><input id="chatName" class="field" autocomplete="name" placeholder="Full name"><label for="chatEmail">Email address</label><input id="chatEmail" class="field" type="email" autocomplete="email" placeholder="name@example.com"><button class="btn" id="chatSetupBtn">Send Email OTP</button>
+<div id="otpArea" class="hidden"><label for="chatOtp">6-digit email OTP</label><input id="chatOtp" class="field" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter OTP"><button class="btn" id="verifyOtpBtn">Verify OTP</button></div>
+<div id="chatRoom" class="hidden"><div id="chatAdminTools" class="hidden"><label for="chatStudentSelect">Select student conversation</label><select id="chatStudentSelect" class="field"><option value="">Choose a student</option></select></div><div id="chatMessages" style="background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:160px;max-height:45vh;overflow:auto;margin:12px 0"></div><label for="chatMessageInput">Your message</label><textarea id="chatMessageInput" class="field" rows="3" placeholder="Type your message..."></textarea><button class="btn" id="sendChatMessageBtn">Send Message</button></div>
+<p class="muted" id="chatStatus">Enter your name and email. Verify the OTP sent to your email to start chatting with School Admin.</p></div></div></div>
 <script>
 const BASE='https://www.hansrahs.in';
 const URLS={
@@ -135,4 +138,72 @@ document.getElementById('searchBox').addEventListener('input',e=>{const q=e.targ
 document.getElementById('chatSetupBtn').onclick=()=>{const n=document.getElementById('chatName').value.trim(),e=document.getElementById('chatEmail').value.trim();const st=document.getElementById('chatStatus');if(!n||!/^\S+@\S+\.\S+$/.test(e)){st.textContent='Please enter your name and a valid email address.';return}st.textContent='Your details are entered, but OTP service is not activated yet. To enable secure OTP and admin-only live chat, configure a Supabase project, verified SMTP sender, database policies and admin dashboard. No OTP has been sent.'};
 if('serviceWorker'in navigator)window.addEventListener('load',async()=>{try{const r=await navigator.serviceWorker.register('./sw.js?v=12',{updateViaCache:'none'});await r.update()}catch(e){console.warn('Service worker registration failed',e)}});
 let installPrompt;const installBtn=document.getElementById('installBtn');const shareAppBtn=document.getElementById('shareAppBtn');const isInstalledApp=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;function syncAppActions(){const installed=isInstalledApp();installBtn.hidden=installed||!installPrompt;shareAppBtn.hidden=!installed}window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;syncAppActions()});installBtn.onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;syncAppActions()}};shareAppBtn.onclick=async()=>{const shareData={title:'HANSRA HIGH SCHOOL App',text:'Use the official HANSRA HIGH SCHOOL mobile app.',url:'https://debendrabijoy-hhs.github.io/hansra-school-app/'};try{if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard){await navigator.clipboard.writeText(shareData.url);shareAppBtn.textContent='App Link Copied'}}catch(e){if(e.name!=='AbortError')console.warn('Share failed',e)}};window.addEventListener('appinstalled',()=>{installPrompt=null;syncAppActions()});window.addEventListener('pageshow',syncAppActions);syncAppActions();
-</script></body></html>
+</script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://xmuhtezplercmdveqgtt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_PzNWX59_lpqmbszlNAwyK_nc1ngaS9';
+const ADMIN_EMAIL='hansrahs@gmail.com';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null, currentName='', chatChannel=null, selectedStudentId='';
+const $=id=>document.getElementById(id);
+const status=m=>{ $('chatStatus').textContent=m; };
+function show(el,on){$(el).classList.toggle('hidden',!on)}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function isAdmin(){return (currentUser?.email||'').toLowerCase()===ADMIN_EMAIL;}
+async function loadMessages(){
+ if(!currentUser)return;
+ let query=supabase.from('hhs_chat_messages').select('*').order('created_at',{ascending:true}).limit(500);
+ if(!isAdmin()) query=query.eq('student_id',currentUser.id);
+ else if(selectedStudentId) query=query.eq('student_id',selectedStudentId);
+ const {data,error}=await query;
+ if(error){status('Could not load messages: '+error.message);return}
+ const box=$('chatMessages');
+ box.innerHTML=(data||[]).map(m=>`<div style="background:${m.sender_id===currentUser.id?'#e5f2ea':'#fff'};border:1px solid #e1e9e4;border-radius:10px;padding:9px;margin:7px 0"><b style="font-size:11px">${escapeHtml(m.sender_name||m.sender_email||'User')}</b><div style="font-size:13px;white-space:pre-wrap;margin-top:4px">${escapeHtml(m.body)}</div><small style="color:#65736e">${new Date(m.created_at).toLocaleString('en-IN')}</small></div>`).join('')||'<p class="muted">No messages yet. Start the conversation below.</p>';
+ box.scrollTop=box.scrollHeight;
+}
+async function loadAdminConversations(){
+ const {data,error}=await supabase.from('hhs_chat_messages').select('student_id,sender_name,sender_email,created_at').order('created_at',{ascending:false}).limit(500);
+ if(error){status('Could not load conversations: '+error.message);return}
+ const map=new Map();(data||[]).forEach(m=>{if(!map.has(m.student_id))map.set(m.student_id,m)});
+ const sel=$('chatStudentSelect');sel.innerHTML='<option value="">Choose a student</option>';
+ map.forEach((m,id)=>{const o=document.createElement('option');o.value=id;o.textContent=(m.sender_name||m.sender_email||'Student')+' · '+id.slice(0,8);sel.appendChild(o)});
+ show('chatAdminTools',true);
+}
+async function subscribeMessages(){
+ if(chatChannel)await supabase.removeChannel(chatChannel);
+ chatChannel=supabase.channel('hhs-direct-chat-'+currentUser.id).on('postgres_changes',{event:'*',schema:'public',table:'hhs_chat_messages'},()=>{loadMessages();if(isAdmin())loadAdminConversations()}).subscribe();
+}
+$('chatSetupBtn').onclick=async()=>{
+ const n=$('chatName').value.trim(),e=$('chatEmail').value.trim().toLowerCase();
+ if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){status('Please enter your name and a valid email address.');return}
+ currentName=n;status('Sending OTP…');$('chatSetupBtn').disabled=true;
+ const {error}=await supabase.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,data:{full_name:n}}});
+ $('chatSetupBtn').disabled=false;
+ if(error){status('OTP could not be sent: '+error.message+'. Check Supabase Email OTP and SMTP settings.');return}
+ show('otpArea',true);status('A verification code has been sent to '+e+'. Enter the 6-digit code below.');
+};
+$('verifyOtpBtn').onclick=async()=>{
+ const email=$('chatEmail').value.trim().toLowerCase(),token=$('chatOtp').value.trim();
+ if(!/^\d{6}$/.test(token)){status('Enter the 6-digit OTP from your email.');return}
+ $('verifyOtpBtn').disabled=true;const {data,error}=await supabase.auth.verifyOtp({email,token,type:'email'});$('verifyOtpBtn').disabled=false;
+ if(error){status('OTP verification failed: '+error.message);return}
+ currentUser=data.user;currentName=currentName||data.user.user_metadata?.full_name||'Student';
+ show('chatRoom',true);show('chatSetupBtn',false);show('otpArea',false);
+ if(isAdmin()){status('Verified as School Admin. Select a student conversation to reply.');await loadAdminConversations()}else{status('Email verified. You can now chat with School Admin.');}
+ await loadMessages();await subscribeMessages();
+};
+$('chatStudentSelect').onchange=async()=>{selectedStudentId=$('chatStudentSelect').value;await loadMessages()};
+$('sendChatMessageBtn').onclick=async()=>{
+ const body=$('chatMessageInput').value.trim();if(!body){status('Please type a message first.');return}
+ if(isAdmin()&&!selectedStudentId){status('Select a student conversation before replying.');return}
+ const row={student_id:isAdmin()?selectedStudentId:currentUser.id,sender_id:currentUser.id,sender_email:currentUser.email,sender_name:isAdmin()?'School Admin':currentName,body};
+ $('sendChatMessageBtn').disabled=true;const {error}=await supabase.from('hhs_chat_messages').insert(row);$('sendChatMessageBtn').disabled=false;
+ if(error){status('Message could not be sent: '+error.message);return}
+ $('chatMessageInput').value='';await loadMessages();if(isAdmin())await loadAdminConversations();
+};
+supabase.auth.onAuthStateChange(async(_event,session)=>{
+ if(session?.user&&!currentUser){currentUser=session.user;currentName=currentName||session.user.user_metadata?.full_name||'Student';show('chatRoom',true);show('chatSetupBtn',false);show('otpArea',false);if(isAdmin()){await loadAdminConversations();status('Verified as School Admin.')}else status('Email verified. You can now chat with School Admin.');await loadMessages();await subscribeMessages();}
+});
+</script>
+</body></html>
