@@ -1,133 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#123b32">
-<meta name="description" content="Official mobile app of Hansra High School">
-<title>HANSRA HIGH SCHOOL</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b32"><meta name="description" content="Official mobile app of Hansra High School">
+<title>HANSRA HIGH SCHOOL</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--green:#123b32;--green2:#1b5b49;--gold:#e6bd58;--ink:#182522;--muted:#65736e;--bg:#f3f6f4;--card:#fff;--line:#e1e9e4}
-*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
-.hero{background:linear-gradient(135deg,#0d2d27,#1d604b);color:#fff;padding:24px 18px 25px;border-radius:0 0 24px 24px}.top{display:flex;align-items:center;gap:13px}.logo{width:62px;height:62px;border-radius:50%;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:4px}h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.35px}.sub{font-size:12px;opacity:.86;margin-top:5px}.welcome{font-size:13px;line-height:1.45;margin:18px 0 0;opacity:.95}
-main{max-width:820px;margin:auto;padding:17px 15px 36px}.section-title{font-size:16px;margin:8px 2px 12px}.search{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff;font-size:14px;margin:0 0 15px;outline-color:var(--green2)}.group-title{font-size:13px;color:var(--green2);font-weight:800;margin:19px 2px 10px;text-transform:uppercase;letter-spacing:.45px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{appearance:none;text-align:left;min-height:116px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 3px 12px #163b2a0b;cursor:pointer;width:100%}.symbol{width:36px;height:36px;border-radius:11px;background:#e8f2ed;color:var(--green2);display:grid;place-items:center;font-size:19px;font-weight:bold}.tile strong{font-size:14px;line-height:1.25}.tile small{font-size:11px;color:var(--muted);line-height:1.35}.tile:active{transform:scale(.985)}.info{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px}.info p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:700;background:var(--gold);color:#243128;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}.btn.secondary{background:#e7efea;color:var(--green)}.actions{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 12px 5px}
-#viewer{display:none;position:fixed;inset:0;background:#fff;z-index:20;flex-direction:column;padding-top:env(safe-area-inset-top)}#viewer.active{display:flex}.toolbar{height:54px;flex:none;background:var(--green);color:#fff;display:flex;align-items:center;gap:8px;padding:0 9px}.toolbar button{border:0;background:#ffffff20;color:#fff;border-radius:9px;min-width:38px;height:36px;font-size:19px}.viewtitle{font-size:13px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}.framewrap{position:relative;flex:1;min-height:0;background:#fff}.framewrap iframe{border:0;width:100%;height:100%;background:#fff}.viewer-note{flex:none;padding:8px 11px;background:#f3f6f4;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;justify-content:space-between}.viewer-note span{font-size:10px;color:var(--muted);line-height:1.35}.viewer-note .btn{font-size:11px;padding:9px 10px;white-space:nowrap}.hidden{display:none!important}
-#detail{display:none;position:fixed;inset:0;background:var(--bg);z-index:15;overflow:auto;padding-top:env(safe-area-inset-top)}#detail.active{display:block}.detailbar{height:54px;background:var(--green);color:#fff;display:flex;align-items:center;gap:9px;padding:0 10px;position:sticky;top:0;z-index:2}.detailbar button{border:0;background:#ffffff20;color:white;border-radius:9px;min-width:38px;height:36px;font-size:19px}.detailbar strong{font-size:14px}.detailbody{max-width:820px;margin:auto;padding:16px 15px 35px}.linklist{display:grid;gap:9px}.linkrow{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none}.linkrow .symbol{flex:none}.linkrow strong{font-size:13px;display:block}.linkrow small{font-size:11px;color:var(--muted);display:block;margin-top:3px}.linkrow .arrow{margin-left:auto;color:var(--green2);font-size:19px}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px;display:none}
-@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-left:max(22px,calc((100% - 780px)/2));padding-right:max(22px,calc((100% - 780px)/2))}}
-</style>
-</head>
+:root{--g:#123b32;--g2:#1b5b49;--gold:#e6bd58;--ink:#182522;--muted:#65736e;--bg:#f3f6f4;--line:#e1e9e4}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}button,input,textarea{font:inherit}.hero{background:linear-gradient(135deg,#0d2d27,#1d604b);color:white;padding:23px 17px 24px;border-radius:0 0 23px 23px}.top{display:flex;align-items:center;gap:13px}.logo{width:62px;height:62px;border-radius:50%;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:4px}h1{font-size:19px;line-height:1.25;margin:0}.sub{font-size:12px;opacity:.85;margin-top:5px}.welcome{font-size:13px;line-height:1.45;margin:16px 0 0}main{max-width:850px;margin:auto;padding:16px 14px 35px}.section-title{font-size:16px;margin:8px 2px 12px}.search{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;font-size:14px;margin-bottom:13px}.group-title{font-size:12px;color:var(--g2);font-weight:800;margin:19px 2px 9px;text-transform:uppercase;letter-spacing:.5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:108px;text-align:left;color:inherit;background:white;border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;flex-direction:column;gap:8px;box-shadow:0 3px 12px #163b2a0b;cursor:pointer}.symbol{width:35px;height:35px;border-radius:10px;background:#e8f2ed;color:var(--g2);display:grid;place-items:center;font-size:18px}.tile strong{font-size:13px;line-height:1.25}.tile small{font-size:10.5px;color:var(--muted);line-height:1.35}.tile:active{transform:scale(.985)}.info,.panel{margin-top:16px;background:white;border:1px solid var(--line);border-radius:15px;padding:14px}.info p,.muted{font-size:12px;color:var(--muted);line-height:1.5}.btn{border:0;border-radius:10px;padding:11px 13px;font-weight:700;background:var(--gold);color:#243128;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;text-decoration:none}.btn.secondary{background:#e7efea;color:var(--g)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 10px 5px}.hidden{display:none!important}
+#detail,#viewer,#chat{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);padding-top:env(safe-area-inset-top)}#detail.active,#chat.active{display:block;overflow:auto}#viewer.active{display:flex;flex-direction:column;background:white}.bar{height:54px;background:var(--g);color:#fff;display:flex;align-items:center;gap:9px;padding:0 10px;position:sticky;top:0;z-index:2;flex:none}.bar button{border:0;background:#ffffff20;color:white;border-radius:9px;min-width:38px;height:36px;font-size:19px}.bar strong{font-size:14px;flex:1}.detailbody{max-width:850px;margin:auto;padding:15px 14px 35px}.linklist{display:grid;gap:9px}.linkrow{background:white;border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;cursor:pointer}.linkrow .symbol{flex:none}.linkrow strong{font-size:13px;display:block}.linkrow small{font-size:10.5px;color:var(--muted);display:block;margin-top:3px}.arrow{margin-left:auto;color:var(--g2);font-size:19px}.framewrap{position:relative;flex:1;min-height:0;background:white}.framewrap iframe{border:0;width:100%;height:100%;background:white}.viewer-note{padding:7px 9px;background:#f3f6f4;border-top:1px solid var(--line);display:flex;gap:7px;align-items:center;justify-content:space-between}.viewer-note span{font-size:10px;color:var(--muted);line-height:1.3;flex:1}.viewer-note .btn{font-size:11px;padding:9px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;margin:6px 0 12px}.contact-card{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}.contact-card h3{font-size:13px;color:var(--g);margin:0 0 8px}.contact-card p{font-size:13px;line-height:1.55;margin:5px 0}.contact-card a{color:var(--g2);font-weight:700;text-decoration:none;overflow-wrap:anywhere}.tag{display:inline-block;background:#e8f2ed;color:var(--g2);font-size:10px;font-weight:bold;padding:5px 8px;border-radius:20px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-left:max(22px,calc((100% - 810px)/2));padding-right:max(22px,calc((100% - 810px)/2))}}
+</style></head>
 <body>
-<div id="home">
-<header class="hero"><div class="top"><img class="logo" src="icon-192.png" alt="Hansra High School emblem"><div><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div></div><p class="welcome">Welcome to the digital campus of Hansra High School.</p></header>
-<main>
-<h2 class="section-title">School Services</h2>
-<input class="search" id="searchBox" type="search" placeholder="Search school services…" aria-label="Search school services">
-<div class="group-title">Main Services</div>
-<div class="grid" id="mainGrid">
+<div id="home"><header class="hero"><div class="top"><img class="logo" src="icon-192.png" alt="Hansra High School logo"><div><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div></div><p class="welcome">Welcome to the digital campus of Hansra High School.</p></header><main>
+<h2 class="section-title">School Services</h2><input id="searchBox" class="search" type="search" placeholder="Search school services…" aria-label="Search services">
+<div class="group-title">Main Services</div><div class="grid">
 <button class="tile" data-open="tc"><span class="symbol">▣</span><strong>TC Application</strong><small>Apply for Transfer Certificate</small></button>
-<button class="tile" data-open="admission"><span class="symbol">✎</span><strong>Admission 2027</strong><small>Admission information and application</small></button>
-<button class="tile" data-open="notices"><span class="symbol">▤</span><strong>Notices & Updates</strong><small>School announcements and updates</small></button>
-<button class="tile" data-open="results"><span class="symbol">✓</span><strong>Results & Marksheets</strong><small>Class V–IX, Madhyamik Test, XI and HS</small></button>
-<button class="tile" data-open="exam"><span class="symbol">🎓</span><strong>Exam & Student Section</strong><small>Registration, enrolment and student services</small></button>
-<button class="tile" data-open="certificates"><span class="symbol">▧</span><strong>Certificates</strong><small>Certificate services and requests</small></button>
-<button class="tile" data-open="apaar"><span class="symbol">🪪</span><strong>APAAR ID</strong><small>APAAR ID services</small></button>
-<button class="tile" data-open="staff"><span class="symbol">👩‍🏫</span><strong>Staff Section</strong><small>Staff portal and services</small></button>
-<button class="tile" data-open="management"><span class="symbol">🏫</span><strong>Management</strong><small>School administration and management</small></button>
-<button class="tile" data-open="routine"><span class="symbol">▦</span><strong>Routine & Seat Arrangement</strong><small>Class routine and examination seating</small></button>
-<button class="tile" data-open="icard"><span class="symbol">🪪</span><strong>I-Card / Document Request</strong><small>Request ID card or other documents</small></button>
-<button class="tile" data-open="study"><span class="symbol">▤</span><strong>Study Materials</strong><small>Class-wise resources, videos and PDFs</small></button>
-<button class="tile" data-open="scholarships"><span class="symbol">★</span><strong>Scholarships</strong><small>Kanyashree, NSP, Sarathi, Shikshashree and others</small></button>
-<button class="tile" data-open="downloads"><span class="symbol">↓</span><strong>Downloads & Forms</strong><small>School forms and board-related forms</small></button>
-<button class="tile" data-open="contact"><span class="symbol">☎</span><strong>Contact Us</strong><small>School address, phone and email</small></button>
-<button class="tile" data-open="help"><span class="symbol">✦</span><strong>HHS AI Help Desk</strong><small>Ask your school-related question</small></button>
-</div>
-<div class="group-title">Connect with School</div>
-<div class="grid" id="connectGrid">
-<button class="tile" data-open="whatsapp"><span class="symbol">◉</span><strong>Join WhatsApp Channel</strong><small>School updates on WhatsApp</small></button>
-<button class="tile" data-open="telegram"><span class="symbol">➤</span><strong>Join Telegram Group</strong><small>HANSRA HIGH SCHOOL group</small></button>
-</div>
-<section class="info"><strong>Mobile-friendly school services</strong><p>Choose a service to open its individual page inside the app. The complete school website is not loaded as one large page. If a Google or external service blocks in-app display, use the Open button in the service toolbar.</p><div class="actions"><button class="btn" id="installBtn" hidden>Install App</button></div></section>
-<footer>© HANSRA HIGH SCHOOL · Official Mobile App</footer>
-</main></div>
-<div id="detail" aria-hidden="true"><div class="detailbar"><button id="detailBack" aria-label="Back">‹</button><strong id="detailTitle">Service</strong></div><div class="detailbody"><div class="linklist" id="detailLinks"></div></div></div>
-<div id="viewer" aria-hidden="true"><div class="toolbar"><button id="backBtn" aria-label="Back">‹</button><button id="homeBtn" aria-label="Home">⌂</button><div class="viewtitle" id="viewTitle">School Service</div><button id="reloadBtn" aria-label="Reload">↻</button></div><div class="framewrap"><iframe id="siteFrame" title="Hansra High School service page" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="viewer-note"><span id="viewerHint">If this page does not load, open it directly.</span><a class="btn" id="externalBtn" href="#" target="_blank" rel="noopener">Open</a></div></div>
+<button class="tile" data-open="admission"><span class="symbol">✎</span><strong>Admission 2027</strong><small>Online admission</small></button>
+<button class="tile" data-open="notices"><span class="symbol">▤</span><strong>Notices & Updates</strong><small>All school notices</small></button>
+<button class="tile" data-group="results"><span class="symbol">✓</span><strong>Results & Marksheets</strong><small>Class-wise examination results</small></button>
+<button class="tile" data-open="exam"><span class="symbol">🎓</span><strong>Exam & Student Section</strong><small>Registration and student services</small></button>
+<button class="tile" data-open="certificates"><span class="symbol">▧</span><strong>Certificates</strong><small>Certificate services</small></button>
+<button class="tile" data-open="apaar"><span class="symbol">🪪</span><strong>APAAR ID</strong><small>APAAR ID module</small></button>
+<button class="tile" data-open="staff"><span class="symbol">👩‍🏫</span><strong>Staff Section</strong><small>Staff portal</small></button>
+<button class="tile" data-open="management"><span class="symbol">🏫</span><strong>Staff & Management</strong><small>School administration information</small></button>
+<button class="tile" data-open="routine"><span class="symbol">▦</span><strong>Routine & Seat Arrangement</strong><small>Routine and examination seating</small></button>
+<button class="tile" data-open="icard"><span class="symbol">🪪</span><strong>I-Card / Document Request</strong><small>Identity card and document services</small></button>
+<button class="tile" data-open="study"><span class="symbol">▤</span><strong>Study Materials</strong><small>Class-wise resources and PDFs</small></button>
+<button class="tile" data-group="scholarships"><span class="symbol">★</span><strong>Scholarships</strong><small>Kanyashree, NSP, Sarathi, Shikshashree</small></button>
+<button class="tile" data-open="nspRenewal"><span class="symbol">✉</span><strong>NSP Renewal Data Submission</strong><small>Submit renewal information</small></button>
+<button class="tile" data-open="downloads"><span class="symbol">↓</span><strong>Downloads & Forms</strong><small>School and board forms</small></button>
+<button class="tile" data-open="contact"><span class="symbol">☎</span><strong>Contact Us</strong><small>Official contact information</small></button>
+<button class="tile" data-open="chat"><span class="symbol">💬</span><strong>Direct Chat</strong><small>Chat with School Admin after email verification</small></button>
+<button class="tile" data-open="help"><span class="symbol">✦</span><strong>HHS AI Help Desk</strong><small>School-related assistance</small></button>
+</div><div class="group-title">Connect with School</div><div class="grid"><button class="tile" data-open="whatsapp"><span class="symbol">◉</span><strong>Join WhatsApp Channel</strong><small>School updates</small></button><button class="tile" data-open="telegram"><span class="symbol">➤</span><strong>Join Telegram Group</strong><small>School community</small></button></div>
+<section class="info"><strong>Mobile-friendly school services</strong><p>Each service opens in the app viewer where the provider permits embedding. Some government and Google Apps Script pages may block embedded display; the app cannot override that security restriction.</p><div class="actions"><button class="btn" id="installBtn" hidden>Install App</button></div></section><footer>© HANSRA HIGH SCHOOL · Official Mobile App</footer></main></div>
+<div id="detail" aria-hidden="true"><div class="bar"><button id="detailBack">‹</button><strong id="detailTitle">Services</strong></div><div class="detailbody"><div class="linklist" id="detailLinks"></div></div></div>
+<div id="viewer" aria-hidden="true"><div class="bar"><button id="backBtn">‹</button><button id="homeBtn">⌂</button><strong id="viewTitle">School Service</strong><button id="reloadBtn">↻</button></div><div class="framewrap"><iframe id="siteFrame" title="School service" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="viewer-note"><span id="viewerHint">If the provider blocks in-app display, its page may not load in this viewer.</span><a class="btn" id="externalBtn" href="#" target="_blank" rel="noopener">Open Link</a></div></div>
+<div id="chat" aria-hidden="true"><div class="bar"><button id="chatBack">‹</button><strong>HHS Direct Chat</strong></div><div class="detailbody"><div class="panel"><span class="tag">EMAIL VERIFICATION REQUIRED</span><h2 style="font-size:18px;margin:12px 0 5px">Chat with School Admin</h2><p class="muted">Enter your name and email. An OTP will be sent to your email before chat access is granted.</p><label for="chatName">Your name</label><input id="chatName" class="field" autocomplete="name" placeholder="Full name"><label for="chatEmail">Email address</label><input id="chatEmail" class="field" type="email" autocomplete="email" placeholder="name@example.com"><button class="btn" id="chatSetupBtn">Continue to Email Verification</button><p class="muted" id="chatStatus">Chat authentication is not activated yet. Supabase project credentials and SMTP configuration must be added before OTP can be sent. No email or message will be collected by this preview.</p></div></div></div>
 <script>
 const BASE='https://www.hansrahs.in';
-const TC='https://script.google.com/macros/s/AKfycbx1FvYB78b4neXk14iALAQJKe_KviPIbSinKp2v68iSe0w05VH_zaUkc62vhZOY1N1vAQ/exec';
-const NOTICES='https://script.google.com/macros/s/AKfycbx1FvYB78b4neXk14iALAQJKe_KviPIbSinKp2v68iSe0w05VH_zaUkc62vhZOY1N1vAQ/exec?mode=all';
-const ADMISSION='https://script.google.com/macros/s/AKfycbyAL0rn6Ps9devnybzpDIvvw8H5jnhVtBFdg3GE9ooaXLvuj0AeXDcgvBDzSb4afcF_QA/exec';
-const CERTIFICATES='https://script.google.com/macros/s/AKfycbwlBRwoUxsRJFyExW7TkiyZMgAEDaKlBNz_YPfK1j-RrTCIHa3BBB8MN6Zw5vSI20RX/exec';
-const APAAR='https://script.google.com/macros/s/AKfycbxQqyzi634aNytbkKtjgfZMC0B6jiIkBYXekaqyTCdNwSxLtj5zY2JL8r1HVqXnhWqv/exec';
-const STAFF='https://script.google.com/macros/s/AKfycbxlh04vKEoFPadu_W1QPlhTjxEZO5RQFZ7blkr48TdinsboVXxvM9MTq404Jl_LiXKB/exec';
-const MANAGEMENT=BASE+'/staff-and-management';
-const services={
- tc:{title:'TC Application',url:TC},
- admission:{title:'Admission 2027',url:ADMISSION},
- notices:{title:'Notices & Updates',url:NOTICES},
- exam:{title:'Exam & Student Section',url:BASE+'/student-section'},
- certificates:{title:'Certificates',url:CERTIFICATES},
- apaar:{title:'APAAR ID',url:APAAR},
- staff:{title:'Staff Section',url:STAFF},
- management:{title:'Management',url:MANAGEMENT,hint:'School administration and management information.'},
- routine:{title:'Routine & Seat Arrangement',url:BASE+'/student-section/routine-seat-arrangement'},
- icard:{title:'I-Card / Document Request',url:BASE+'/student-section/request-page'},
- study:{title:'Study Materials',url:BASE+'/study-materials'},
- scholarships:{title:'Scholarships',url:BASE+'/scholarships'},
- downloads:{title:'Downloads & Forms',url:BASE+'/downloads'},
- contact:{title:'Contact Us',url:BASE+'/contact-us'},
- help:{title:'HHS AI Help Desk',url:BASE+'/ai-help-desk'},
- whatsapp:{title:'Join WhatsApp Channel',url:'https://whatsapp.com/channel/0029Va4n04UBFLgWnvcOLP1E',external:true},
- telegram:{title:'Join Telegram Group',url:'https://t.me/+myeiVGiNyRI5NmI1',external:true}
+const URLS={
+ tc:'https://script.google.com/macros/s/AKfycbx1FvYB78b4neXk14iALAQJKe_KviPIbSinKp2v68iSe0w05VH_zaUkc62vhZOY1N1vAQ/exec',
+ notices:'https://script.google.com/macros/s/AKfycbwfYbIyfQGnGFocYOFNx2gUlh8TlyTJ0kwjjxMgnG6kZ71yBpgH8jWtc6s98ghALUcS/exec?mode=all',
+ admission:'https://script.google.com/macros/s/AKfycbyAL0rn6Ps9devnybzpDIvvw8H5jnhVtBFdg3GE9ooaXLvuj0AeXDcgvBDzSb4afcF_QA/exec',
+ certificates:'https://script.google.com/macros/s/AKfycbwlBRwoUxsRJFyExW7TkiyZMgAEDaKlBNz_YPfK1j-RrTCIHa3BBB8MN6Zw5vSI20RX/exec',
+ apaar:'https://script.google.com/macros/s/AKfycbyQqyzi634aNytbkKtjgfZMC0B6jiIkBYXekaqyTCdNwSxLtj5zY2JL8r1HVqXnhWqv/exec',
+ staff:'https://script.google.com/macros/s/AKfycbxlh04vKEoFPadu_W1QPlhTjxEZO5RQFZ7blkr48TdinsboVXxvM9MTq404Jl_LiXKB/exec',
+ management:BASE+'/staff-and-management',
+ nspRenewal:'https://script.google.com/macros/s/AKfycbzFy12XKhyhKQ9QuL6alymPmb8Ux17sdmi5mnjG1CcWYIJpQBfhGWWkNHckLNh_Hy3SKA/exec',
+ study:BASE+'/study-materials',downloads:BASE+'/downloads',
+ exam:BASE+'/student-section',routine:BASE+'/student-section',icard:BASE+'/student-section',help:BASE+'/ai-help-desk',
+ whatsapp:'https://whatsapp.com/channel/0029Va4n04UBFLgWnvcOLP1E',telegram:'https://t.me/+myeiVGiNyRI5NmI1'
 };
+const services={tc:['TC Application',URLS.tc],admission:['Admission 2027',URLS.admission],notices:['All Notices',URLS.notices],certificates:['Certificates',URLS.certificates],apaar:['APAAR ID',URLS.apaar],staff:['Staff Section',URLS.staff],management:['Staff & Management',URLS.management],nspRenewal:['NSP Renewal Data Submission',URLS.nspRenewal],study:['Study Materials',URLS.study],downloads:['Downloads & Forms',URLS.downloads],exam:['Exam & Student Section',URLS.exam],routine:['Routine & Seat Arrangement',URLS.routine],icard:['I-Card / Document Request',URLS.icard],help:['HHS AI Help Desk',URLS.help],whatsapp:['WhatsApp Channel',URLS.whatsapp],telegram:['Telegram Group',URLS.telegram]};
 const groups={
  results:{title:'Results & Marksheets',items:[
-  ['Madhyamik Test', null],
-  ['Madhyamik', null],
-  ['HS Semester III', null],
-  ['HS Semester IV', null],
-  ['XI Semester I', null],
-  ['XI Semester II', null],
-  ['V–IX Annual', null]
+ ['Madhyamik Test Result','https://script.google.com/macros/s/AKfycbx4FhT1tCOPNEnCZcSNl1rzHodGpaUSI18cKzy-V75yZGZFF6BrTojbb1b3WHRkBF9tsg/exec'],
+ ['Madhyamik Result',null],['HS Semester III Result','https://script.google.com/macros/s/AKfycbz8i5LaYY_-jZTVUkWEUWdBYOOQpYkh3aUszQAjtMdb75ujAAxA5Nj6uAlZ7MCR_6jQ/exec'],['HS Semester IV Result',null],
+ ['XI Semester I Result','https://script.google.com/macros/s/AKfycbx3pNqo3IGgchAlj3S8US53hG3z8CoUBcVbfgeKmkS-YrK_C60eB2ZMaDSyGwfrXzXW/exec'],['XI Semester II Result',null],
+ ['V–IX Annual Marksheet','https://script.google.com/macros/s/AKfycbwfYbIyfQGnGFocYOFNx2gUlh8TlyTJ0kwjjxMgnG6kZ71yBpgH8jWtc6s98ghALUcS/exec']
  ]},
- scholarships:{title:'Scholarships',items:[
-  ['Kanyashree – West Bengal', 'https://kanyashree.wb.gov.in/'],
-  ['NSP – National Scholarship Portal', 'https://scholarships.gov.in/'],
-  ['SARATHI – West Bengal', 'https://sarathi.webstep.in/'],
-  ['Shikshashree – Banglar Shiksha', 'https://banglarshiksha.wb.gov.in/']
- ]},
- downloads:{title:'Downloads & Board Forms',items:[
-  ['WBCHSE Duplicate Marksheet','https://drive.google.com/file/d/1SLqoDHkFCGCRTSmTMOmLJB8p8Ld6zn4h/view?usp=drive_link'],
-  ['WBCHSE Duplicate Pass Certificate','https://drive.google.com/file/d/1OYwz-qmGWSaFXy1q4pPjvkmYvbq-9uxB/view?usp=drive_link'],
-  ['WBCHSE Duplicate Registration Certificate','https://drive.google.com/file/d/1nAAEuHezKxnY1VARJdM2un9o8EQIFRLw/view?usp=drive_link'],
-  ['WBCHSE Duplicate Admit Card','https://drive.google.com/file/d/1dMFejT6CAMQvIpuXM9kH-dbADn066WeS/view?usp=drive_link'],
-  ['WBCHSE Migration / Duplicate Migration','https://drive.google.com/file/d/1GVQuUftwvEmury2vO5T-O1-hd-mMG0WP/view?usp=drive_link'],
-  ['WBCHSE Admit / Marksheet / Pass Certificate Correction','https://drive.google.com/file/d/1RdeuDk0mB1uYNKmrA4HoG5w9PUlFmq4_/view?usp=drive_link'],
-  ['WBCHSE Correction Registration Certificate','https://drive.google.com/file/d/1e-xnDgdjGLcshS79xlZm1FDVJMJK_zYl/view?usp=drive_link'],
-  ['WBBSE Correction','https://drive.google.com/file/d/1kUHU80yRH3TXoAdKTMNjnRXY6JILfAyu/view?usp=drive_link'],
-  ['WBBSE Duplicate Certificate','https://drive.google.com/file/d/1XaKR4SziLu_Cr_0ATw9NxR_yqDRGL_NU/view?usp=drive_link'],
-  ['WBBSE Migration Certificate','https://drive.google.com/file/d/1QyQpDooW-vH4vVfZB1pqwAMQTV99L9R3/view?usp=drive_link'],
-  ['Amanuensis Prayer for Madhyamik','https://drive.google.com/file/d/1nqItNc-DhaAv3hRGBGy4Uf7KS4MtTohj/view?usp=drive_link'],
-  ['Extra Time Prayer for Physically Disabled Students','https://drive.google.com/file/d/1LQdg43BkPJNGLBK6ptABviZ37WvXDJtn/view?usp=drive_link']
- ]},
- exam:{title:'Exam & Student Section',items:[
-  ['Registration / Enrolment (Admit Cards & Registration Certificates)',BASE+'/student-section/registration-enrolment'],
-  ['Student Section',BASE+'/student-section']
- ]},
- study:{title:'Study Materials',items:[['Class-wise Study Materials, Videos, Board Works, Questions & Answers',BASE+'/study-materials']]}
+ scholarships:{title:'Scholarships',items:[['Kanyashree – Official Portal','https://wbkanyashree.gov.in/'],['NSP – National Scholarship Portal','https://scholarships.gov.in/'],['SARATHI','https://sarathi.webstep.in/'],['Shikshashree – Banglar Shiksha','https://banglarshiksha.wb.gov.in/']]}
 };
-const home=document.getElementById('home'),detail=document.getElementById('detail'),viewer=document.getElementById('viewer'),frame=document.getElementById('siteFrame'),external=document.getElementById('externalBtn'),titleEl=document.getElementById('viewTitle');let stack=[];
-function openPage(url,title,hint=''){stack.push({type:'home'});showViewer(url,title,hint)}
-function showViewer(url,title,hint=''){detail.classList.remove('active');detail.setAttribute('aria-hidden','true');home.style.display='none';viewer.classList.add('active');viewer.setAttribute('aria-hidden','false');titleEl.textContent=title;external.href=url;document.getElementById('viewerHint').textContent=hint||'This service is displayed inside the app. If its provider blocks embedding, the page may not load here.';frame.src=url;}
-function openGroup(key){const g=groups[key];if(!g)return;home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');document.getElementById('detailTitle').textContent=g.title;const box=document.getElementById('detailLinks');box.innerHTML='';g.items.forEach(([label,url])=>{const a=document.createElement(url?'a':'div');a.className='linkrow';if(url)a.href=url;a.innerHTML='<span class="symbol">'+(url?'↗':'…')+'</span><span><strong></strong><small></small></span><span class="arrow"></span>';a.querySelector('strong').textContent=label;a.querySelector('small').textContent=url?'Open inside app':'Link will be added when provided';a.querySelector('.arrow').textContent=url?'›':'Pending';if(url)a.addEventListener('click',e=>{e.preventDefault();openPage(url,label)});else a.style.opacity='.72';box.appendChild(a)});stack.push({type:'home'});}
-function back(){if(viewer.classList.contains('active')){viewer.classList.remove('active');viewer.setAttribute('aria-hidden','true');frame.src='about:blank';if(detail.classList.contains('active'))return;home.style.display='block';stack=[];return}if(detail.classList.contains('active')){detail.classList.remove('active');detail.setAttribute('aria-hidden','true');home.style.display='block';stack=[];}}
-function goHome(){viewer.classList.remove('active');detail.classList.remove('active');viewer.setAttribute('aria-hidden','true');detail.setAttribute('aria-hidden','true');frame.src='about:blank';home.style.display='block';stack=[];}
-document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.open;if(groups[key]){openGroup(key);return}const s=services[key];if(s)showViewer(s.url,s.title,s.hint||'')}));
-document.getElementById('detailBack').addEventListener('click',()=>{detail.classList.remove('active');detail.setAttribute('aria-hidden','true');home.style.display='block';stack=[]});document.getElementById('backBtn').addEventListener('click',back);document.getElementById('homeBtn').addEventListener('click',goHome);document.getElementById('reloadBtn').addEventListener('click',()=>{frame.src=frame.src});
-document.getElementById('searchBox').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.tile').forEach(tile=>{tile.classList.toggle('hidden',q&&!tile.innerText.toLowerCase().includes(q))});document.querySelectorAll('.group-title').forEach(h=>h.classList.toggle('hidden',q&&!Array.from(h.nextElementSibling?.querySelectorAll('.tile')||[]).some(t=>!t.classList.contains('hidden'))))});
-if('serviceWorker'in navigator)window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js?v=5',{updateViaCache:'none'});await reg.update()}catch(e){console.warn('SW registration failed',e)}});
-let installPrompt;const installBtn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true});window.addEventListener('appinstalled',()=>installBtn.hidden=true);
-</script>
-</body></html>
+const home=document.getElementById('home'),detail=document.getElementById('detail'),viewer=document.getElementById('viewer'),chat=document.getElementById('chat'),frame=document.getElementById('siteFrame');
+function hideAll(){detail.classList.remove('active');viewer.classList.remove('active');chat.classList.remove('active');detail.setAttribute('aria-hidden','true');viewer.setAttribute('aria-hidden','true');chat.setAttribute('aria-hidden','true')}
+function openPage(url,title){hideAll();home.style.display='none';viewer.classList.add('active');viewer.setAttribute('aria-hidden','false');document.getElementById('viewTitle').textContent=title;document.getElementById('externalBtn').href=url;document.getElementById('viewerHint').textContent='Displayed inside the app when the destination permits embedding. Print and download controls provided by the original page remain available.';frame.src=url}
+function openGroup(key){const g=groups[key];if(!g)return;hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');document.getElementById('detailTitle').textContent=g.title;const box=document.getElementById('detailLinks');box.replaceChildren();g.items.forEach(([label,url])=>{const a=document.createElement('button');a.type='button';a.className='linkrow';a.innerHTML='<span class="symbol">'+(url?'↗':'…')+'</span><span><strong></strong><small></small></span><span class="arrow"></span>';a.querySelector('strong').textContent=label;a.querySelector('small').textContent=url?'Open inside app':'Link pending';a.querySelector('.arrow').textContent=url?'›':'•';a.disabled=!url;if(url)a.addEventListener('click',()=>openPage(url,label));else a.style.opacity='.65';box.appendChild(a)})}
+function goHome(){hideAll();frame.src='about:blank';home.style.display='block'}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.open;if(k==='contact'){openContact();return}if(k==='chat'){hideAll();home.style.display='none';chat.classList.add('active');chat.setAttribute('aria-hidden','false');return}const s=services[k];if(s)openPage(s[1],s[0])}));document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>openGroup(b.dataset.group)));
+document.getElementById('detailBack').onclick=goHome;document.getElementById('backBtn').onclick=goHome;document.getElementById('homeBtn').onclick=goHome;document.getElementById('reloadBtn').onclick=()=>{try{frame.contentWindow.location.reload()}catch(e){frame.src=frame.src}};document.getElementById('chatBack').onclick=goHome;
+function openContact(){hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');document.getElementById('detailTitle').textContent='Contact HANSRA HIGH SCHOOL';const box=document.getElementById('detailLinks');box.innerHTML=`<div class="contact-card"><h3>ASSISTANT HEADMASTER CUM TEACHER IN CHARGE</h3><p><b>+91 92462 95041</b></p><p><span class="tag">WhatsApp 24 × 7</span> &nbsp; Call during office hours only</p><div class="actions"><a class="btn" href="https://wa.me/919246295041" target="_blank" rel="noopener">WhatsApp</a><a class="btn secondary" href="tel:+919246295041">Call</a></div></div><div class="contact-card"><h3>SCHOOL ADDRESS</h3><p>Vill – Hansra, P.O. – Hansra, Dist. – Birbhum, West Bengal, PIN – 731214</p><a href="https://www.google.com/maps/search/?api=1&query=Hansra+High+School%2C+Hansra%2C+Birbhum%2C+West+Bengal+731214" target="_blank" rel="noopener">View address on map ↗</a></div><div class="contact-card"><h3>EMAIL</h3><p><a href="mailto:hansrahs@gmail.com">hansrahs@gmail.com</a></p></div><div class="contact-card"><h3>LANDLINE PHONE</h3><p><a href="tel:03463295041">03463 – 295041</a></p><p class="muted">Office time: 10:50 AM – 4:30 PM</p></div><div class="contact-card"><h3>SCHOOL IDENTIFICATION</h3><p>School DISE Code: <b>19080201705</b></p><p>Index No.: <b>I1-057</b></p><p>HS Code: <b>115155</b></p><div class="actions"><button class="btn secondary" onclick="navigator.clipboard?.writeText('School DISE Code: 19080201705\\nIndex No.: I1-057\\nHS Code: 115155')">Copy Codes</button></div></div>`}
+document.getElementById('searchBox').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hidden',q&&!t.innerText.toLowerCase().includes(q)));document.querySelectorAll('.group-title').forEach(h=>{const n=h.nextElementSibling;h.classList.toggle('hidden',q&&n&&!Array.from(n.querySelectorAll('.tile')).some(t=>!t.classList.contains('hidden')))})});
+document.getElementById('chatSetupBtn').onclick=()=>{const n=document.getElementById('chatName').value.trim(),e=document.getElementById('chatEmail').value.trim();const st=document.getElementById('chatStatus');if(!n||!/^\S+@\S+\.\S+$/.test(e)){st.textContent='Please enter your name and a valid email address.';return}st.textContent='Your details are entered, but OTP service is not activated yet. To enable secure OTP and admin-only live chat, configure a Supabase project, verified SMTP sender, database policies and admin dashboard. No OTP has been sent.'};
+if('serviceWorker'in navigator)window.addEventListener('load',async()=>{try{const r=await navigator.serviceWorker.register('./sw.js?v=7',{updateViaCache:'none'});await r.update()}catch(e){console.warn('Service worker registration failed',e)}});
+let installPrompt;const installBtn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});installBtn.onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true}};window.addEventListener('appinstalled',()=>installBtn.hidden=true);
+</script></body></html>
