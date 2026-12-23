@@ -1,64 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#123b32">
-  <meta name="description" content="Official mobile app of Hansra High School">
-  <title>HANSRA HIGH SCHOOL</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <style>
-    :root{--green:#123b32;--green2:#1b5b49;--gold:#e6bd58;--ink:#182522;--muted:#65736e;--bg:#f3f6f4;--card:#fff}
-    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-    .hero{background:linear-gradient(135deg,#0d2d27,#1d604b);color:white;padding:24px 18px 28px;border-radius:0 0 24px 24px}
-    .top{display:flex;align-items:center;gap:13px}.logo{width:62px;height:62px;border-radius:50%;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:4px}
-    h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.35px}.sub{font-size:12px;opacity:.86;margin-top:5px}.welcome{font-size:13px;margin:22px 0 0;opacity:.95}
-    main{max-width:760px;margin:auto;padding:18px 15px 34px}.section-title{font-size:16px;margin:5px 2px 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    a.tile{min-height:112px;text-decoration:none;color:inherit;background:var(--card);border:1px solid #e1e9e4;border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 12px #163b2a0b}
-    .symbol{width:36px;height:36px;border-radius:11px;background:#e8f2ed;color:var(--green2);display:grid;place-items:center;font-size:19px;font-weight:bold}.tile strong{font-size:14px}.tile small{font-size:11px;color:var(--muted);line-height:1.35}
-    .notice{margin-top:18px;background:#fff;border:1px solid #e1e9e4;border-radius:15px;padding:16px}.notice p{font-size:13px;color:var(--muted);line-height:1.5;margin:7px 0 0}
-    .actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:700;background:var(--gold);color:#243128}.btn.secondary{background:#e7efea;color:var(--green)}
-    footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 12px 5px}.footlink{color:var(--green2);font-weight:bold;text-decoration:none}
-    @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-left:max(22px,calc((100% - 720px)/2));padding-right:max(22px,calc((100% - 720px)/2))}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b32"><meta name="description" content="Official mobile app of Hansra High School">
+<title>HANSRA HIGH SCHOOL</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--green:#123b32;--green2:#1b5b49;--gold:#e6bd58;--ink:#182522;--muted:#65736e;--bg:#f3f6f4;--card:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(135deg,#0d2d27,#1d604b);color:white;padding:24px 18px 28px;border-radius:0 0 24px 24px}.top{display:flex;align-items:center;gap:13px}.logo{width:62px;height:62px;border-radius:50%;border:2px solid var(--gold);background:#fff;object-fit:contain;padding:4px}h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.35px}.sub{font-size:12px;opacity:.86;margin-top:5px}.welcome{font-size:13px;margin:22px 0 0;opacity:.95}
+main{max-width:760px;margin:auto;padding:18px 15px 34px}.section-title{font-size:16px;margin:5px 2px 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}a.tile{min-height:112px;text-decoration:none;color:inherit;background:var(--card);border:1px solid #e1e9e4;border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 12px #163b2a0b}.symbol{width:36px;height:36px;border-radius:11px;background:#e8f2ed;color:var(--green2);display:grid;place-items:center;font-size:19px;font-weight:bold}.tile strong{font-size:14px}.tile small{font-size:11px;color:var(--muted);line-height:1.35}.notice{margin-top:18px;background:#fff;border:1px solid #e1e9e4;border-radius:15px;padding:16px}.notice p{font-size:13px;color:var(--muted);line-height:1.5;margin:7px 0 0}.actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:700;background:var(--gold);color:#243128;text-decoration:none;display:inline-block}.btn.secondary{background:#e7efea;color:var(--green)}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 12px 5px}.footlink{color:var(--green2);font-weight:bold;text-decoration:none}
+#viewer{display:none;position:fixed;inset:0;background:#fff;z-index:20;flex-direction:column;padding-top:env(safe-area-inset-top)}#viewer.active{display:flex}.toolbar{height:54px;flex:none;background:var(--green);color:#fff;display:flex;align-items:center;gap:9px;padding:0 10px}.toolbar button{border:0;background:#ffffff20;color:#fff;border-radius:9px;min-width:38px;height:36px;font-size:18px}.viewtitle{font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}.framewrap{position:relative;flex:1;min-height:0;background:#fff}.framewrap iframe{border:0;width:100%;height:100%;background:#fff}.fallback{display:none;position:absolute;inset:0;background:#fff;padding:24px;text-align:center;align-content:center;justify-items:center;gap:12px}.fallback.show{display:grid}.fallback p{color:var(--muted);line-height:1.5;font-size:14px}.fallback .btn{background:var(--green);color:white}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-left:max(22px,calc((100% - 720px)/2));padding-right:max(22px,calc((100% - 720px)/2))}}
+</style></head>
 <body>
-  <header class="hero">
-    <div class="top">
-      <img class="logo" src="icon-192.png" alt="Hansra High School app icon">
-      <div><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div>
-    </div>
-    <p class="welcome">Welcome to the digital campus of Hansra High School.</p>
-  </header>
-  <main>
-    <h2 class="section-title">School Services</h2>
-    <div class="grid">
-      <a class="tile" href="https://www.hansrahs.in/"><span class="symbol">⌂</span><strong>School Website</strong><small>Visit the official website</small></a>
-      <a class="tile" href="https://www.hansrahs.in/"><span class="symbol">▤</span><strong>Notices</strong><small>School announcements and updates</small></a>
-      <a class="tile" href="https://www.hansrahs.in/"><span class="symbol">✓</span><strong>Results</strong><small>Examination results and marks</small></a>
-      <a class="tile" href="https://www.hansrahs.in/"><span class="symbol">▣</span><strong>TC Application</strong><small>Transfer Certificate services</small></a>
-      <a class="tile" href="https://www.hansrahs.in/"><span class="symbol">✎</span><strong>Admission</strong><small>Admission information and forms</small></a>
-      <a class="tile" href="https://www.hansrahs.in/"><span class="symbol">↓</span><strong>Downloads</strong><small>Forms, routine and study materials</small></a>
-    </div>
-    <section class="notice">
-      <strong>Official School Portal</strong>
-      <p>Use the buttons below to open the school website. Individual service links and the school's original emblem can be added in the next setup step.</p>
-      <div class="actions">
-        <button class="btn" id="installBtn" hidden>Install App</button>
-        <a class="btn secondary" href="https://www.hansrahs.in/" style="text-decoration:none">Open Website ↗</a>
-      </div>
-    </section>
-    <footer>© HANSRA HIGH SCHOOL · <a class="footlink" href="https://www.hansrahs.in/">www.hansrahs.in</a></footer>
-  </main>
-  <script>
-    if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-    let installPrompt;
-    const installBtn=document.getElementById('installBtn');
-    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false;});
-    installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;});
-    window.addEventListener('appinstalled',()=>{installBtn.hidden=true;});
-  </script>
-</body>
-</html>
+<div id="home">
+<header class="hero"><div class="top"><img class="logo" src="icon-192.png" alt="Hansra High School emblem"><div><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div></div><p class="welcome">Welcome to the digital campus of Hansra High School.</p></header>
+<main><h2 class="section-title">School Services</h2><div class="grid">
+<a class="tile" href="https://www.hansrahs.in/" data-title="School Website"><span class="symbol">⌂</span><strong>School Website</strong><small>Visit the official website</small></a>
+<a class="tile" href="https://www.hansrahs.in/" data-title="Notices"><span class="symbol">▤</span><strong>Notices</strong><small>School announcements and updates</small></a>
+<a class="tile" href="https://www.hansrahs.in/student-section" data-title="Results & Student Section"><span class="symbol">✓</span><strong>Results</strong><small>Examination results and student services</small></a>
+<a class="tile" href="https://www.hansrahs.in/" data-title="TC Application"><span class="symbol">▣</span><strong>TC Application</strong><small>Transfer Certificate services</small></a>
+<a class="tile" href="https://www.hansrahs.in/" data-title="Admission"><span class="symbol">✎</span><strong>Admission</strong><small>Admission information and forms</small></a>
+<a class="tile" href="https://www.hansrahs.in/downloads" data-title="Downloads"><span class="symbol">↓</span><strong>Downloads</strong><small>Forms, routine and study materials</small></a>
+<a class="tile" href="https://www.hansrahs.in/study-materials" data-title="Study Materials"><span class="symbol">▣</span><strong>Study Materials</strong><small>Class-wise learning resources</small></a>
+<a class="tile" href="https://www.hansrahs.in/scholarships" data-title="Scholarships"><span class="symbol">★</span><strong>Scholarships</strong><small>Scholarship information</small></a>
+<a class="tile" href="https://www.hansrahs.in/contact-us" data-title="Contact Us"><span class="symbol">☎</span><strong>Contact Us</strong><small>School address and contact details</small></a>
+</div><section class="notice"><strong>Official School Portal</strong><p>School services open inside this app. If a page does not permit embedded viewing, use the Open in Browser option shown on that page.</p><div class="actions"><button class="btn" id="installBtn" hidden>Install App</button><a class="btn secondary" href="https://www.hansrahs.in/" data-title="School Website">Open School Portal</a></div></section><footer>© HANSRA HIGH SCHOOL · <a class="footlink" href="https://www.hansrahs.in/" data-title="School Website">www.hansrahs.in</a></footer></main></div>
+<div id="viewer" aria-hidden="true"><div class="toolbar"><button id="backBtn" aria-label="Back">‹</button><button id="homeBtn" aria-label="Home">⌂</button><div class="viewtitle" id="viewTitle">School Portal</div><button id="reloadBtn" aria-label="Reload">↻</button></div><div class="framewrap"><iframe id="siteFrame" title="Hansra High School services" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="fallback" id="fallback"><strong>This page cannot be displayed inside the app.</strong><p>Some websites or embedded forms restrict in-app display. You can still open this page securely in your browser.</p><a class="btn" id="externalBtn" href="https://www.hansrahs.in/" target="_blank" rel="noopener">Open in Browser</a><button class="btn" id="retryBtn">Try Again</button></div></div></div>
+<script>
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const viewer=document.getElementById('viewer'),frame=document.getElementById('siteFrame'),fallback=document.getElementById('fallback'),titleEl=document.getElementById('viewTitle'),external=document.getElementById('externalBtn');let currentUrl='https://www.hansrahs.in/';let historyStack=[];
+function openInside(url,title,push=true){if(push&&currentUrl!==url)historyStack.push({url:currentUrl,title:titleEl.textContent});currentUrl=url;titleEl.textContent=title||'School Portal';external.href=url;fallback.classList.remove('show');viewer.classList.add('active');viewer.setAttribute('aria-hidden','false');document.getElementById('home').style.display='none';frame.src=url;}
+function goHome(){viewer.classList.remove('active');viewer.setAttribute('aria-hidden','true');document.getElementById('home').style.display='block';frame.src='about:blank';historyStack=[];}
+document.querySelectorAll('a[data-title]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openInside(a.href,a.dataset.title)}));
+document.getElementById('backBtn').addEventListener('click',()=>{if(historyStack.length){const p=historyStack.pop();openInside(p.url,p.title,false)}else goHome()});document.getElementById('homeBtn').addEventListener('click',goHome);document.getElementById('reloadBtn').addEventListener('click',()=>{fallback.classList.remove('show');frame.src=currentUrl});document.getElementById('retryBtn').addEventListener('click',()=>{fallback.classList.remove('show');frame.src=currentUrl});
+let loaded=false;frame.addEventListener('load',()=>{loaded=true;fallback.classList.remove('show')});setTimeout(()=>{if(viewer.classList.contains('active')&&!loaded)fallback.classList.add('show')},5000);
+let installPrompt;const installBtn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true});window.addEventListener('appinstalled',()=>installBtn.hidden=true);
+</script></body></html>
