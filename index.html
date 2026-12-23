@@ -187,11 +187,19 @@ window.addEventListener('hhs-open-chat',openDirectChat);
 $('appSendOtpBtn').onclick=async()=>{
  const name=$('appLoginName').value.trim(),email=$('appLoginEmail').value.trim().toLowerCase();
  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){loginStatus('Enter your name and a valid email address.');return}
- $('appSendOtpBtn').disabled=true;loginStatus('Sending verification code…');
- const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:true,data:{full_name:name}}});
- $('appSendOtpBtn').disabled=false;
- if(error){loginStatus('OTP could not be sent: '+error.message);return}
- $('appOtpArea').classList.remove('hidden');loginStatus('OTP sent to '+email+'. Check Inbox and Spam.');
+ const btn=$('appSendOtpBtn');
+ btn.disabled=true;loginStatus('Sending verification code…');
+ try {
+  const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:true,data:{full_name:name}}});
+  if(error) throw error;
+  $('appOtpArea').classList.remove('hidden');
+  loginStatus('OTP sent to '+email+'. Check Inbox and Spam.');
+ } catch(error) {
+  console.error('Supabase OTP request failed:',error);
+  loginStatus('OTP could not be sent: '+(error?.message||'Network or Supabase error. Please try again.'));
+ } finally {
+  btn.disabled=false;
+ }
 };
 $('appVerifyOtpBtn').onclick=async()=>{
  const email=$('appLoginEmail').value.trim().toLowerCase(),token=$('appLoginOtp').value.trim();
@@ -216,7 +224,7 @@ async function restoreAppSession(){
 }
 
 const status=m=>{ $('chatStatus').textContent=m; };
-function show(el,on){$(el).classList.toggle('hidden',!on)}
+function show(el,on){const node=$(el);if(node)node.classList.toggle('hidden',!on)}
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function isAdmin(){return (currentUser?.email||'').toLowerCase()===ADMIN_EMAIL;}
 async function loadMessages(){
@@ -254,6 +262,5 @@ supabase.auth.onAuthStateChange(async(event,session)=>{
  }
 });
 restoreAppSession();
-});
 </script>
 </body></html>
