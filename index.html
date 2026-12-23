@@ -20,7 +20,18 @@
 @media(min-width:560px){.staff-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.staff-card img{height:170px}}
 </style></head>
 <body>
-<div id="home"><header class="hero"><div class="top"><img class="logo" src="icon-192.png" alt="Hansra High School logo"><div><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div></div><p class="welcome">Welcome to the digital campus of Hansra High School.</p></header><main>
+<div id="appLogin" style="position:fixed;inset:0;z-index:1000;background:#f3f6f4;display:flex;align-items:center;justify-content:center;padding:20px">
+ <div style="width:100%;max-width:420px;background:#fff;border:1px solid #e1e9e4;border-radius:18px;padding:22px;box-shadow:0 8px 30px #123b3218">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><img src="icon-192.png" alt="HHS logo" style="width:55px;height:55px;object-fit:contain;border-radius:50%"><div><h2 style="font-size:19px;margin:0;color:#123b32">HANSRA HIGH SCHOOL</h2><p class="muted" style="margin:4px 0 0">Verified email login</p></div></div>
+  <label for="appLoginName">Your name</label><input id="appLoginName" class="field" autocomplete="name" placeholder="Full name">
+  <label for="appLoginEmail">Email address</label><input id="appLoginEmail" class="field" type="email" autocomplete="email" placeholder="name@example.com">
+  <button class="btn" id="appSendOtpBtn" type="button">Send Email OTP</button>
+  <div id="appOtpArea" class="hidden" style="margin-top:14px"><label for="appLoginOtp">Email OTP</label><input id="appLoginOtp" class="field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Enter verification code"><button class="btn" id="appVerifyOtpBtn" type="button">Verify & Open App</button></div>
+  <p class="muted" id="appLoginStatus" role="status">Verify your email to access school services.</p>
+ </div>
+</div>
+
+<div id="home"><header class="hero"><div class="top"><img class="logo" src="icon-192.png" alt="Hansra High School logo"><div style="flex:1"><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div><button class="btn secondary" id="appLogoutBtn" type="button" style="padding:9px 10px;font-size:11px">Logout</button></div><p class="welcome">Welcome to the digital campus of Hansra High School.</p></header><main>
 <h2 class="section-title">School Services</h2><input id="searchBox" class="search" type="search" placeholder="Search school services…" aria-label="Search services">
 <div class="group-title">Main Services</div><div class="grid">
 <button class="tile" data-open="tc"><span class="symbol">▣</span><strong>TC Application</strong><small>Apply for Transfer Certificate</small></button>
@@ -47,7 +58,7 @@
 <section class="info"><strong>Mobile-friendly school services</strong><p>Each service opens in the app viewer where the provider permits embedding. Some government and Google Apps Script pages may block embedded display; the app cannot override that security restriction.</p><div class="actions"><button class="btn" id="installBtn" hidden>Install App</button><button class="btn secondary" id="shareAppBtn" hidden>Share App</button></div></section><footer>© HANSRA HIGH SCHOOL · Official Mobile App</footer></main></div>
 <div id="detail" aria-hidden="true"><div class="bar"><button id="detailBack">‹</button><strong id="detailTitle">Services</strong></div><div class="detailbody"><div class="linklist" id="detailLinks"></div></div></div>
 <div id="viewer" aria-hidden="true"><div class="bar"><button id="backBtn">‹</button><button id="homeBtn">⌂</button><strong id="viewTitle">School Service</strong><button id="reloadBtn">↻</button></div><div class="framewrap"><iframe id="siteFrame" title="School service" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="viewer-note"><span id="viewerHint">If the provider blocks in-app display, its page may not load in this viewer.</span><a class="btn" id="externalBtn" href="#" target="_blank" rel="noopener">Open Link</a></div></div>
-<div id="chat" aria-hidden="true"><div class="bar"><button id="chatBack">‹</button><strong>HHS Direct Chat</strong></div><div class="detailbody"><div class="panel"><span class="tag">EMAIL VERIFICATION REQUIRED</span><h2 style="font-size:18px;margin:12px 0 5px">Chat with School Admin</h2><p class="muted">Enter your name and email. An OTP will be sent to your email before chat access is granted.</p><label for="chatName">Your name</label><input id="chatName" class="field" autocomplete="name" placeholder="Full name"><label for="chatEmail">Email address</label><input id="chatEmail" class="field" type="email" autocomplete="email" placeholder="name@example.com"><button class="btn" id="chatSetupBtn">Send Email OTP</button>
+<div id="chat" aria-hidden="true"><div class="bar"><button id="chatBack">‹</button><strong>HHS Direct Chat</strong></div><div class="detailbody"><div class="panel"><span class="tag" id="chatVerificationTag">EMAIL LOGIN VERIFIED</span><h2 style="font-size:18px;margin:12px 0 5px">Chat with School Admin</h2><p class="muted">You are signed in to the HHS App. You can chat with School Admin using this verified account.</p><div id="chatIdentity" class="muted"></div>
 <div id="otpArea" class="hidden"><label for="chatOtp">Email OTP</label><input id="chatOtp" class="field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Enter OTP"><button class="btn" id="verifyOtpBtn">Verify OTP</button></div>
 <div id="chatRoom" class="hidden"><div id="chatAdminTools" class="hidden"><label for="chatStudentSelect">Select student conversation</label><select id="chatStudentSelect" class="field"><option value="">Choose a student</option></select><button class="btn secondary" id="deleteConversationBtn" type="button" style="margin:0 0 8px">Delete Entire Conversation</button></div><div id="chatMessages" style="background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:160px;max-height:45vh;overflow:auto;margin:12px 0"></div><label for="chatMessageInput">Your message</label><textarea id="chatMessageInput" class="field" rows="3" placeholder="Type your message..."></textarea><button class="btn" id="sendChatMessageBtn">Send Message</button></div>
 <p class="muted" id="chatStatus">Enter your name and email. Verify the OTP sent to your email to start chatting with School Admin.</p></div></div></div>
@@ -131,7 +142,7 @@ function openMiscellaneous(){
 }
 
 function openExternalService(url){const w=window.open(url,'_blank','noopener,noreferrer');if(!w){window.location.href=url}}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.open;if(k==='contact'){openContact();return}if(k==='management'){openManagement();return}if(k==='chat'){hideAll();home.style.display='none';chat.classList.add('active');chat.setAttribute('aria-hidden','false');return}if(k==='miscellaneous'){openMiscellaneous();return}if(['whatsapp','telegram'].includes(k)){openExternalService(URLS[k]);return}const s=services[k];if(!s)return;openPage(s[1],s[0])}));document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>openGroup(b.dataset.group)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.open;if(k==='contact'){openContact();return}if(k==='management'){openManagement();return}if(k==='chat'){window.dispatchEvent(new Event('hhs-open-chat'));return}if(k==='miscellaneous'){openMiscellaneous();return}if(['whatsapp','telegram'].includes(k)){openExternalService(URLS[k]);return}const s=services[k];if(!s)return;openPage(s[1],s[0])}));document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>openGroup(b.dataset.group)));
 document.getElementById('detailBack').onclick=goHome;document.getElementById('backBtn').onclick=goHome;document.getElementById('homeBtn').onclick=goHome;document.getElementById('reloadBtn').onclick=()=>{try{frame.contentWindow.location.reload()}catch(e){frame.src=frame.src}};document.getElementById('chatBack').onclick=goHome;
 function openContact(){hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');document.getElementById('detailTitle').textContent='Contact HANSRA HIGH SCHOOL';const box=document.getElementById('detailLinks');box.innerHTML=`<div class="contact-card"><h3>ASSISTANT HEADMASTER CUM TEACHER IN CHARGE</h3><p><b>+91 92462 95041</b></p><p><span class="tag">WhatsApp 24 × 7</span> &nbsp; Call during office hours only</p><div class="actions"><a class="btn" href="https://wa.me/919246295041" target="_blank" rel="noopener">WhatsApp</a><a class="btn secondary" href="tel:+919246295041">Call</a></div></div><div class="contact-card"><h3>SCHOOL ADDRESS</h3><p>Vill – Hansra, P.O. – Hansra, Dist. – Birbhum, West Bengal, PIN – 731214</p><a href="https://www.google.com/maps/search/?api=1&query=Hansra+High+School%2C+Hansra%2C+Birbhum%2C+West+Bengal+731214" target="_blank" rel="noopener">View address on map ↗</a></div><div class="contact-card"><h3>EMAIL</h3><p><a href="mailto:hansrahs@gmail.com">hansrahs@gmail.com</a></p></div><div class="contact-card"><h3>SCHOOL WEBSITE</h3><p>Visit the official Hansra High School website.</p><a class="btn" href="https://www.hansrahs.in/" target="_blank" rel="noopener">Go to School Website ↗</a></div><div class="contact-card"><h3>LANDLINE PHONE</h3><p><a href="tel:03463295041">03463 – 295041</a></p><p class="muted">Office time: 10:50 AM – 4:30 PM</p></div><div class="contact-card"><h3>SCHOOL IDENTIFICATION</h3><p>School DISE Code: <b>19080201705</b></p><p>Index No.: <b>I1-057</b></p><p>HS Code: <b>115155</b></p><div class="actions"><button class="btn secondary" onclick="navigator.clipboard?.writeText('School DISE Code: 19080201705\\nIndex No.: I1-057\\nHS Code: 115155')">Copy Codes</button></div></div>`}
 document.getElementById('searchBox').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hidden',q&&!t.innerText.toLowerCase().includes(q)));document.querySelectorAll('.group-title').forEach(h=>{const n=h.nextElementSibling;h.classList.toggle('hidden',q&&n&&!Array.from(n.querySelectorAll('.tile')).some(t=>!t.classList.contains('hidden')))})});
@@ -147,6 +158,63 @@ const ADMIN_EMAIL='debendrabijoy@gmail.com';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null, currentName='', chatChannel=null, selectedStudentId='';
 const $=id=>document.getElementById(id);
+const loginStatus=m=>{$('appLoginStatus').textContent=m};
+function unlockApp(user){
+ currentUser=user;
+ currentName=user.user_metadata?.full_name||user.email?.split('@')[0]||'User';
+ $('appLogin').style.display='none';
+ $('chatIdentity').textContent='Signed in as '+user.email;
+ $('chatVerificationTag').textContent=isAdmin()?'SCHOOL ADMIN VERIFIED':'EMAIL VERIFIED';
+}
+function lockApp(){
+ $('appLogin').style.display='flex';
+ $('appOtpArea').classList.add('hidden');
+ $('appLoginOtp').value='';
+ currentUser=null;
+ selectedStudentId='';
+ if(chatChannel){supabase.removeChannel(chatChannel);chatChannel=null}
+}
+async function openDirectChat(){
+ if(!currentUser){lockApp();return}
+ hideAll();home.style.display='none';chat.classList.add('active');chat.setAttribute('aria-hidden','false');
+ show('chatRoom',true);show('chatSetupBtn',false);show('otpArea',false);
+ if(isAdmin()){await loadAdminConversations();status('Verified as School Admin. Select a student conversation to reply.')}
+ else status('Email verified. You can now chat with School Admin.');
+ await loadMessages();
+ await subscribeMessages();
+}
+window.addEventListener('hhs-open-chat',openDirectChat);
+$('appSendOtpBtn').onclick=async()=>{
+ const name=$('appLoginName').value.trim(),email=$('appLoginEmail').value.trim().toLowerCase();
+ if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){loginStatus('Enter your name and a valid email address.');return}
+ $('appSendOtpBtn').disabled=true;loginStatus('Sending verification code…');
+ const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:true,data:{full_name:name}}});
+ $('appSendOtpBtn').disabled=false;
+ if(error){loginStatus('OTP could not be sent: '+error.message);return}
+ $('appOtpArea').classList.remove('hidden');loginStatus('OTP sent to '+email+'. Check Inbox and Spam.');
+};
+$('appVerifyOtpBtn').onclick=async()=>{
+ const email=$('appLoginEmail').value.trim().toLowerCase(),token=$('appLoginOtp').value.trim();
+ if(!/^\d{6,10}$/.test(token)){loginStatus('Enter the numeric OTP from your email.');return}
+ $('appVerifyOtpBtn').disabled=true;loginStatus('Verifying…');
+ const {data,error}=await supabase.auth.verifyOtp({email,token,type:'email'});
+ $('appVerifyOtpBtn').disabled=false;
+ if(error){loginStatus('Verification failed: '+error.message);return}
+ unlockApp(data.user);
+ loginStatus('Email verified. Welcome to HANSRA HIGH SCHOOL.');
+};
+$('appLogoutBtn').onclick=async()=>{
+ const {error}=await supabase.auth.signOut();
+ if(error){status('Logout failed: '+error.message);return}
+ lockApp();goHome();loginStatus('You have been logged out. Verify your email to continue.');
+};
+async function restoreAppSession(){
+ const {data,error}=await supabase.auth.getSession();
+ if(error){loginStatus('Could not restore session: '+error.message);return}
+ if(data.session?.user){unlockApp(data.session.user);return}
+ lockApp();
+}
+
 const status=m=>{ $('chatStatus').textContent=m; };
 function show(el,on){$(el).classList.toggle('hidden',!on)}
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -175,59 +243,17 @@ async function subscribeMessages(){
  if(chatChannel)await supabase.removeChannel(chatChannel);
  chatChannel=supabase.channel('hhs-direct-chat-'+currentUser.id).on('postgres_changes',{event:'*',schema:'public',table:'hhs_chat_messages'},()=>{loadMessages();if(isAdmin())loadAdminConversations()}).subscribe();
 }
-$('chatSetupBtn').onclick=async()=>{
- const n=$('chatName').value.trim(),e=$('chatEmail').value.trim().toLowerCase();
- if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){status('Please enter your name and a valid email address.');return}
- currentName=n;status('Sending OTP…');$('chatSetupBtn').disabled=true;
- const {error}=await supabase.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,data:{full_name:n}}});
- $('chatSetupBtn').disabled=false;
- if(error){status('OTP could not be sent: '+error.message+'. Check Supabase Email OTP and SMTP settings.');return}
- show('otpArea',true);status('A verification code has been sent to '+e+'. Enter the verification code below.');
-};
-$('verifyOtpBtn').onclick=async()=>{
- const email=$('chatEmail').value.trim().toLowerCase(),token=$('chatOtp').value.trim();
- if(!/^\d{6,10}$/.test(token)){status('Enter the numeric OTP from your email (6–10 digits).');return}
- $('verifyOtpBtn').disabled=true;const {data,error}=await supabase.auth.verifyOtp({email,token,type:'email'});$('verifyOtpBtn').disabled=false;
- if(error){status('OTP verification failed: '+error.message);return}
- currentUser=data.user;currentName=currentName||data.user.user_metadata?.full_name||'Student';
- show('chatRoom',true);show('chatSetupBtn',false);show('otpArea',false);
- if(isAdmin()){status('Verified as School Admin. Select a student conversation to reply.');await loadAdminConversations()}else{status('Email verified. You can now chat with School Admin.');}
- await loadMessages();await subscribeMessages();
-};
-$('chatStudentSelect').onchange=async()=>{selectedStudentId=$('chatStudentSelect').value;await loadMessages()};
-async function deleteOneMessage(messageId){
- if(!isAdmin())return;
- if(!confirm('Delete this message permanently?'))return;
- const {error}=await supabase.from('hhs_chat_messages').delete().eq('id',messageId);
- if(error){status('Message could not be deleted: '+error.message);return}
- status('Message deleted.');
- await loadMessages();
- await loadAdminConversations();
-}
-$('deleteConversationBtn').onclick=async()=>{
- if(!isAdmin())return;
- if(!selectedStudentId){status('Select a student conversation first.');return}
- if(!confirm('Delete ALL messages in this student conversation permanently? This cannot be undone.'))return;
- const studentIdToDelete=selectedStudentId;
- const {error}=await supabase.from('hhs_chat_messages').delete().eq('student_id',studentIdToDelete);
- if(error){status('Conversation could not be deleted: '+error.message);return}
- selectedStudentId='';
- $('chatStudentSelect').value='';
- status('Entire conversation deleted.');
- await loadMessages();
- await loadAdminConversations();
-};
 
-$('sendChatMessageBtn').onclick=async()=>{
- const body=$('chatMessageInput').value.trim();if(!body){status('Please type a message first.');return}
- if(isAdmin()&&!selectedStudentId){status('Select a student conversation before replying.');return}
- const row={student_id:isAdmin()?selectedStudentId:currentUser.id,sender_id:currentUser.id,sender_email:currentUser.email,sender_name:isAdmin()?'School Admin':currentName,body};
- $('sendChatMessageBtn').disabled=true;const {error}=await supabase.from('hhs_chat_messages').insert(row);$('sendChatMessageBtn').disabled=false;
- if(error){status('Message could not be sent: '+error.message);return}
- $('chatMessageInput').value='';await loadMessages();if(isAdmin())await loadAdminConversations();
-};
-supabase.auth.onAuthStateChange(async(_event,session)=>{
- if(session?.user&&!currentUser){currentUser=session.user;currentName=currentName||session.user.user_metadata?.full_name||'Student';show('chatRoom',true);show('chatSetupBtn',false);show('otpArea',false);if(isAdmin()){await loadAdminConversations();status('Verified as School Admin.')}else status('Email verified. You can now chat with School Admin.');await loadMessages();await subscribeMessages();}
+// Chat uses the app-wide verified Supabase session; no second OTP is required.
+$('chatStudentSelect').onchange=async()=>{selectedStudentId=$('chatStudentSelect').value;await loadMessages()};
+supabase.auth.onAuthStateChange(async(event,session)=>{
+ if(session?.user){
+  unlockApp(session.user);
+ }else if(event==='SIGNED_OUT'){
+  lockApp();
+ }
+});
+restoreAppSession();
 });
 </script>
 </body></html>
