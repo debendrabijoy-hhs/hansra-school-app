@@ -75,7 +75,6 @@
 <button class="tile" id="marksEntryTile" data-open="marks-soon" style="display:none"><span class="symbol">📝</span><strong>MARKS ENTRY PORTAL</strong><small>For Authorized Staff Only · COMING SOON</small></button>
 <button class="tile" data-open="help"><span class="symbol">✦</span><strong>HHS AI Help Desk</strong><small>School-related assistance</small></button>
 <button class="tile" data-group="scholarships"><span class="symbol">✦</span><strong>Scholarships</strong><small>Kanyashree, SARATHI, SHIKSHASHREE</small></button>
-<button class="tile" data-open="downloads"><span class="symbol">↓</span><strong>Downloads & Forms</strong><small>School and board forms</small></button>
 <button class="tile" data-open="miscellaneous"><span class="symbol">🗂️</span><strong>Miscellaneous</strong><small>(Routine / Seat Arrangement / Forms / Other Downloads / Study Materials / Others)</small></button>
 <button class="tile" data-open="contact"><span class="symbol">☎</span><strong>Contact Us</strong><small>Official contact information</small></button>
 <button class="tile" data-open="chat"><span class="symbol">💬</span><strong>Direct Chat</strong><small>Chat with School Admin after email verification</small></button>
@@ -209,7 +208,7 @@ const HHS_MISC_CATEGORIES=[
  {sheet:'Study Materials',label:'Study Materials',icon:'📚'},
  {sheet:'Others',label:'Others',icon:'📂'}
 ];
-let hhsMiscCache={},hhsMiscSelected='Routine',hhsMiscTimer=null,hhsMiscRequestNo=0;
+let hhsMiscCache={},hhsMiscSelected='Routine',hhsMiscSelectedClass='',hhsMiscTimer=null,hhsMiscRequestNo=0;
 
 function hhsMiscEscape(value){
  return String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -237,7 +236,7 @@ function hhsMiscDownloadUrl(raw){
 function hhsMiscOpen(){
  hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');
  document.getElementById('detailTitle').textContent='Miscellaneous';
- hhsMiscSelected='Routine';
+ hhsMiscSelected='Routine';hhsMiscSelectedClass='';
  hhsMiscRender();
  hhsMiscLoad();
  if(hhsMiscTimer)clearInterval(hhsMiscTimer);
@@ -245,29 +244,60 @@ function hhsMiscOpen(){
 }
 function hhsMiscRender(){
  const box=document.getElementById('detailLinks');
- const tabs=HHS_MISC_CATEGORIES.map(c=>
+ const categories=HHS_MISC_CATEGORIES.map(c=>
   '<button type="button" class="btn '+(c.sheet===hhsMiscSelected?'':'secondary')+'" data-hhs-misc-tab="'+hhsMiscEscape(c.sheet)+'" style="display:block;width:100%;text-align:left;white-space:normal;margin:7px 0;padding:13px 16px">'+c.icon+' &nbsp;'+hhsMiscEscape(c.label)+'</button>'
  ).join('');
  const rows=hhsMiscCache[hhsMiscSelected]||[];
- const cards=rows.length?rows.map(row=>{
-  const type=String(row.type||'FILE').toUpperCase();
-  const icon=type==='VIDEO'?'🎬':(type==='PDF'?'📕':'📄');
-  const preview=hhsMiscPreviewUrl(row.link);
-  const file=hhsMiscFileUrl(row.link);
-  const downloadUrl=hhsMiscDownloadUrl(row.link);
-  const buttons=[];
-  if(preview)buttons.push('<button type="button" class="btn" data-hhs-view="'+hhsMiscEscape(row.link)+'" data-hhs-title="'+hhsMiscEscape(row.fileName)+'">View</button>');
-  if(String(row.download).toUpperCase()==='YES'&&downloadUrl)buttons.push('<a class="btn secondary" href="'+hhsMiscEscape(downloadUrl)+'" target="_blank" rel="noopener">Download</a>');
-  if(String(row.print).toUpperCase()==='YES'&&file)buttons.push('<a class="btn secondary" href="'+hhsMiscEscape(file)+'" target="_blank" rel="noopener">Print</a>');
-  return '<div class="contact-card" style="margin:10px 0"><div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:25px">'+icon+'</span><div style="flex:1;min-width:0"><h3 style="margin:0 0 5px">'+hhsMiscEscape(row.fileName)+'</h3><p class="muted" style="margin:0">'+hhsMiscEscape(row.description||row.chapter||'')+(row.type?' · '+hhsMiscEscape(type):'')+'</p><div class="actions" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'+buttons.join('')+'</div></div></div></div>';
- }).join(''):'<div class="contact-card"><p>No published files are available in this section yet.</p><p class="muted">Please check again later.</p></div>';
- box.innerHTML='<div style="display:flex;flex-direction:column;gap:2px;margin-bottom:16px">'+tabs+'</div>'+
+ const classOrder=['V','VI','VII','VIII','IX','X','XI','XII'];
+ const normClass=v=>String(v||'').trim().toUpperCase().replace(/^CLASS\s*/,'');
+ const isStudy=hhsMiscSelected==='Study Materials';
+ let content='';
+ if(isStudy){
+  const available=classOrder.filter(c=>rows.some(r=>normClass(r.class)===c && r.link));
+  if(!hhsMiscSelectedClass || !available.includes(hhsMiscSelectedClass)){
+   content=available.length?available.map(c=>
+    '<button type="button" class="btn secondary" data-hhs-study-class="'+c+'" style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px">📘 &nbsp;Class '+c+' <span style="float:right">'+rows.filter(r=>normClass(r.class)===c&&r.link).length+' files</span></button>'
+   ).join(''):'<div class="contact-card"><p>No classes have published study materials yet.</p></div>';
+  }else{
+   const classRows=rows.filter(r=>normClass(r.class)===hhsMiscSelectedClass&&r.link);
+   const cards=classRows.length?classRows.map(row=>{
+    const type=String(row.type||'FILE').toUpperCase();
+    const icon=type==='VIDEO'?'🎬':(type==='PDF'?'📕':'📄');
+    const file=hhsMiscFileUrl(row.link),downloadUrl=hhsMiscDownloadUrl(row.link);
+    const buttons=[];
+    if(hhsMiscPreviewUrl(row.link))buttons.push('<button type="button" class="btn" data-hhs-view="'+hhsMiscEscape(row.link)+'" data-hhs-title="'+hhsMiscEscape(row.fileName)+'">View</button>');
+    if(String(row.download).toUpperCase()==='YES'&&downloadUrl)buttons.push('<a class="btn secondary" href="'+hhsMiscEscape(downloadUrl)+'" target="_blank" rel="noopener">Download</a>');
+    if(String(row.print).toUpperCase()==='YES'&&file)buttons.push('<a class="btn secondary" href="'+hhsMiscEscape(file)+'" target="_blank" rel="noopener">Print</a>');
+    const meta=[row.subject||'',row.chapter||'',row.description||'',row.type?type:''].filter(Boolean).join(' · ');
+    return '<div class="contact-card" style="margin:10px 0"><div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:25px">'+icon+'</span><div style="flex:1;min-width:0"><h3 style="margin:0 0 5px">'+hhsMiscEscape(row.fileName)+'</h3><p class="muted" style="margin:0">'+hhsMiscEscape(meta)+'</p><div class="actions" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'+buttons.join('')+'</div></div></div></div>';
+   }).join(''):'<div class="contact-card"><p>No files are published for Class '+hhsMiscSelectedClass+' yet.</p></div>';
+   content='<button type="button" class="btn secondary" id="hhsStudyBack" style="margin:0 0 12px">← All Classes</button><h3 style="margin:0 0 10px">Class '+hhsMiscSelectedClass+'</h3>'+cards;
+  }
+ }else{
+  content=rows.length?rows.map(row=>{
+   const type=String(row.type||'FILE').toUpperCase();
+   const icon=type==='VIDEO'?'🎬':(type==='PDF'?'📕':'📄');
+   const preview=hhsMiscPreviewUrl(row.link),file=hhsMiscFileUrl(row.link),downloadUrl=hhsMiscDownloadUrl(row.link);
+   const buttons=[];
+   if(preview)buttons.push('<button type="button" class="btn" data-hhs-view="'+hhsMiscEscape(row.link)+'" data-hhs-title="'+hhsMiscEscape(row.fileName)+'">View</button>');
+   if(String(row.download).toUpperCase()==='YES'&&downloadUrl)buttons.push('<a class="btn secondary" href="'+hhsMiscEscape(downloadUrl)+'" target="_blank" rel="noopener">Download</a>');
+   if(String(row.print).toUpperCase()==='YES'&&file)buttons.push('<a class="btn secondary" href="'+hhsMiscEscape(file)+'" target="_blank" rel="noopener">Print</a>');
+   const meta=[row.class?'Class '+row.class:'',row.subject||'',row.chapter||'',row.description||'',row.type?type:''].filter(Boolean).join(' · ');
+   return '<div class="contact-card" style="margin:10px 0"><div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:25px">'+icon+'</span><div style="flex:1;min-width:0"><h3 style="margin:0 0 5px">'+hhsMiscEscape(row.fileName)+'</h3><p class="muted" style="margin:0">'+hhsMiscEscape(meta)+'</p><div class="actions" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'+buttons.join('')+'</div></div></div></div>';
+  }).join(''):'<div class="contact-card"><p>No published files are available in this section yet.</p><p class="muted">Please check again later.</p></div>';
+ }
+ box.innerHTML='<div style="display:flex;flex-direction:column;gap:2px;margin-bottom:16px">'+categories+'</div>'+
   '<div id="hhsMiscStatus" class="muted" style="margin:0 0 10px;font-size:12px">Select a section to view available files.</div>'+
-  '<div>'+cards+'</div>'+
+  '<div>'+content+'</div>'+
   '<div class="actions" style="margin-top:14px"><button type="button" class="btn secondary" id="hhsMiscRefresh">↻ Refresh</button></div>';
  box.querySelectorAll('[data-hhs-misc-tab]').forEach(b=>b.addEventListener('click',()=>{
-  hhsMiscSelected=b.dataset.hhsMiscTab;hhsMiscRender();
+  hhsMiscSelected=b.dataset.hhsMiscTab;hhsMiscSelectedClass='';hhsMiscRender();
  }));
+ box.querySelectorAll('[data-hhs-study-class]').forEach(b=>b.addEventListener('click',()=>{
+  hhsMiscSelectedClass=b.dataset.hhsStudyClass;hhsMiscRender();
+ }));
+ const back=document.getElementById('hhsStudyBack');
+ if(back)back.addEventListener('click',()=>{hhsMiscSelectedClass='';hhsMiscRender()});
  const refresh=document.getElementById('hhsMiscRefresh');
  if(refresh)refresh.addEventListener('click',()=>hhsMiscLoad());
  box.querySelectorAll('[data-hhs-view]').forEach(b=>b.addEventListener('click',()=>{
