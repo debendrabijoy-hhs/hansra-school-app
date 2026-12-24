@@ -219,6 +219,8 @@ function openGroup(key){
   const currentKey=Object.keys(groups).find(k=>groups[k].title===currentTitle);
   if(currentKey && currentKey!==key)groupHistory.push(currentKey);
  }else groupHistory=[];
+ // Kanyashree has its own tabbed interface; do not render it as a generic empty group.
+ if(key==='kanyashree'){hhsKnyOpen();return;}
  hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');
  document.getElementById('detailTitle').textContent=g.title;
  const box=document.getElementById('detailLinks');box.replaceChildren();
