@@ -46,6 +46,18 @@
 .staff-card .staff-info{padding:10px}.staff-card strong{display:block;font-size:12px;line-height:1.35;color:var(--ink)}.staff-card small{display:block;font-size:10.5px;line-height:1.4;color:var(--muted);margin-top:4px}
 .staff-search{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin:0 0 12px;background:#fff}
 @media(min-width:560px){.staff-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.staff-card img{height:170px}}
+
+/* Kanyashree-only table and PDF list */
+.kny-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.kny-tab{border:1px solid #d8e5dc;border-radius:11px;padding:11px 8px;background:#fff;color:#245344;font-size:12px;font-weight:700;text-align:left;cursor:pointer}
+.kny-tab.active{background:#123b32;color:#fff;border-color:#123b32}
+.kny-table-wrap{overflow-x:auto;background:#fff;border:1px solid #e1e9e4;border-radius:12px}
+.kny-table{width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
+.kny-table th{background:#e8f2ed;color:#123b32;text-align:left;padding:10px 9px;white-space:nowrap}
+.kny-table td{padding:9px;border-top:1px solid #e8eee9;vertical-align:top}
+.kny-pdf-link{display:flex;align-items:center;gap:10px;padding:13px;background:#fff;border:1px solid #e1e9e4;border-radius:12px;color:#123b32;text-decoration:none;margin:8px 0}
+.kny-pdf-link strong{font-size:13px}.kny-pdf-link small{display:block;color:#65736e;margin-top:3px;font-size:11px}
+
 </style></head>
 <body>
 <div id="appLogin" style="position:fixed;inset:0;z-index:1000;background:#f3f6f4;display:flex;align-items:center;justify-content:center;padding:20px">
@@ -120,13 +132,86 @@ const groups={
  ['XI Semester I Result','https://script.google.com/macros/s/AKfycbx3pNqo3IGgchAlj3S8US53hG3z8CoUBcVbfgeKmkS-YrK_C60eB2ZMaDSyGwfrXzXW/exec'],['XI Semester II Result',null],
  ['V–IX Annual Marksheet','https://script.google.com/macros/s/AKfycbwfYbIyfQGnGFocYOFNx2gUlh8TlyTJ0kwjjxMgnG6kZ71yBpgH8jWtc6s98ghALUcS/exec']
  ]},
- kanyashree:{title:'Kanyashree',items:[['K1 List',null],['K2 Form Downloads',null],['Kanyashree Doc Upload',null],['Instruction',null]]},
+ kanyashree:{title:'Kanyashree',items:[]},
  scholarships:{title:'Scholarships',items:[['Kanyashree',null,'kanyashree'],['SARATHI','https://sarathi.webstep.in/'],['SHIKSHASHREE','https://banglarshiksha.wb.gov.in/']]}
 };
 const home=document.getElementById('home'),detail=document.getElementById('detail'),viewer=document.getElementById('viewer'),chat=document.getElementById('chat'),frame=document.getElementById('siteFrame');
 function hideAll(){detail.classList.remove('active');viewer.classList.remove('active');chat.classList.remove('active');detail.setAttribute('aria-hidden','true');viewer.setAttribute('aria-hidden','true');chat.setAttribute('aria-hidden','true')}
 function openPage(url,title){hideAll();home.style.display='none';viewer.classList.add('active');viewer.setAttribute('aria-hidden','false');document.getElementById('viewTitle').textContent=title;document.getElementById('externalBtn').href=url;document.getElementById('viewerHint').textContent='This page is being displayed inside the HANSRA HIGH SCHOOL app. If the provider blocks embedding, use Open Link below.';frame.src=url}
 let groupHistory=[];
+
+// ===== KANYASHREE ONLY: separate Google Spreadsheet/API =====
+// Keep this URL separate from HHS_MISC_API_URL. Add the new Kanyashree
+// Apps Script Web App URL here after deployment.
+const HHS_KANYASHREE_API_URL='https://script.google.com/macros/s/AKfycbzNCwxUkDGt539xr6WL_ew6NwT1EOrUqK_KOUghhhyUzniJL7efkmEg3TofSQvKzlIT/exec';
+let hhsKnyCache={};
+let hhsKnySelected='K1 Renewal';
+let hhsKnyTimer=null;
+let hhsKnyRequestNo=0;
+
+function hhsKnyEscape(value){
+ return String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function hhsKnyDriveUrl(raw){
+ const u=String(raw||'').trim();
+ if(/^https:\/\/(drive\.google\.com|docs\.google\.com)\//i.test(u))return u;
+ return '';
+}
+function hhsKnyOpen(){
+ hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');
+ document.getElementById('detailTitle').textContent='Kanyashree';
+ hhsKnySelected='K1 Renewal';
+ hhsKnyRender();
+ hhsKnyLoad();
+ if(hhsKnyTimer)clearInterval(hhsKnyTimer);
+ hhsKnyTimer=setInterval(()=>{if(detail.classList.contains('active')&&document.getElementById('detailTitle').textContent==='Kanyashree')hhsKnyLoad(true)},5*60*1000);
+}
+function hhsKnyRender(){
+ const box=document.getElementById('detailLinks');
+ const tabs=['K1 Renewal','K1 Fresh','K2 Form Downloads','Kanyashree Data Upload'];
+ const tabHtml='<div class="kny-tabs">'+tabs.map(t=>'<button type="button" class="kny-tab '+(t===hhsKnySelected?'active':'')+'" data-kny-tab="'+hhsKnyEscape(t)+'">'+hhsKnyEscape(t)+'</button>').join('')+'</div>';
+ let content='';
+ if(hhsKnySelected==='Kanyashree Data Upload'){
+  content='<div class="contact-card" style="text-align:center;padding:26px 16px"><div style="font-size:34px">📤</div><h3 style="margin:8px 0">Kanyashree Data Upload</h3><p class="muted">This section is reserved for the future upload service. The URL will be added when it is ready.</p><span class="tag">URL pending</span></div>';
+ }else if(hhsKnySelected==='K2 Form Downloads'){
+  const rows=hhsKnyCache[hhsKnySelected]||[];
+  content=rows.length?rows.map(r=>{
+   const url=hhsKnyDriveUrl(r.link);
+   return url?'<a class="kny-pdf-link" href="'+hhsKnyEscape(url)+'" target="_blank" rel="noopener"><span style="font-size:25px">📕</span><span style="flex:1"><strong>'+hhsKnyEscape(r.fileName||'K2 Form')+'</strong><small>'+hhsKnyEscape(r.description||'PDF Form')+'</small></span><span>↗</span></a>':'';
+  }).join(''):'<div class="contact-card"><p>No K2 PDF forms have been published yet.</p></div>';
+ }else{
+  const rows=hhsKnyCache[hhsKnySelected]||[];
+  const cols=[['serial','Sl. No.'],['studentName','Student Name'],['class','Class'],['kanyashreeId','Kanyashree ID'],['status','Application Status']];
+  content=rows.length?'<div class="kny-table-wrap"><table class="kny-table"><thead><tr>'+cols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr>'+cols.map(c=>'<td>'+hhsKnyEscape(r[c[0]]||(c[0]==='serial'?i+1:''))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="contact-card"><p>No student records have been published yet.</p></div>';
+ }
+ box.innerHTML=tabHtml+'<div id="hhsKnyStatus" class="muted" style="margin:8px 2px">Loading Kanyashree records…</div>'+content;
+ box.querySelectorAll('[data-kny-tab]').forEach(b=>b.addEventListener('click',()=>{hhsKnySelected=b.dataset.knyTab;hhsKnyRender()}));
+}
+function hhsKnyLoad(silent){
+ if(!HHS_KANYASHREE_API_URL||HHS_KANYASHREE_API_URL.indexOf('PASTE_')===0){
+  const st=document.getElementById('hhsKnyStatus');if(st)st.textContent='Kanyashree API setup pending. Add the separate Kanyashree Web App URL.';
+  return;
+ }
+ const requestNo=++hhsKnyRequestNo;
+ const callback='hhsKnyCallback_'+Date.now()+'_'+requestNo;
+ const script=document.createElement('script');
+ const status=document.getElementById('hhsKnyStatus');
+ if(status&&!silent)status.textContent='Loading Kanyashree data…';
+ let finished=false;
+ const timeout=setTimeout(()=>{if(finished)return;finished=true;cleanup();const st=document.getElementById('hhsKnyStatus');if(st)st.textContent='Could not load Kanyashree data. Please try again.'},20000);
+ function cleanup(){clearTimeout(timeout);try{delete window[callback]}catch(e){window[callback]=undefined}if(script.parentNode)script.parentNode.removeChild(script)}
+ window[callback]=payload=>{
+  if(finished)return;finished=true;cleanup();
+  if(!payload||payload.ok!==true||!Array.isArray(payload.categories)){const st=document.getElementById('hhsKnyStatus');if(st)st.textContent='Kanyashree service returned an error.';return}
+  payload.categories.forEach(cat=>{hhsKnyCache[cat.sheet]=Array.isArray(cat.items)?cat.items:[]});
+  hhsKnyRender();
+  const st=document.getElementById('hhsKnyStatus');if(st)st.textContent='Kanyashree data updated · '+new Date().toLocaleTimeString();
+ };
+ script.onerror=()=>{if(finished)return;finished=true;cleanup();const st=document.getElementById('hhsKnyStatus');if(st)st.textContent='Unable to connect to Kanyashree service.'};
+ script.src=HHS_KANYASHREE_API_URL+(HHS_KANYASHREE_API_URL.indexOf('?')>=0?'&':'?')+'callback='+encodeURIComponent(callback)+'&t='+Date.now();
+ document.head.appendChild(script);
+}
+
 function openGroup(key){
  const g=groups[key];if(!g)return;
  if(detail.classList.contains('active')){
@@ -162,7 +247,7 @@ function goBackGroup(){
  if(previous){openGroup(previous);groupHistory.pop();}
  else goHome();
 }
-function goHome(){groupHistory=[];if(hhsMiscTimer){clearInterval(hhsMiscTimer);hhsMiscTimer=null;}hideAll();frame.src='about:blank';home.style.display='block'}
+function goHome(){groupHistory=[];if(hhsMiscTimer){clearInterval(hhsMiscTimer);hhsMiscTimer=null;}if(hhsKnyTimer){clearInterval(hhsKnyTimer);hhsKnyTimer=null;}hideAll();frame.src='about:blank';home.style.display='block'}
 
 const staffPhotos=["https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcrOjXZMpTBxWyAN4-2qJto_RRehlx6lFVsMCEsPa1aV6En88x4SlF2jv6zl_vdZQZ-I5Hdv4ZdNFTMYxFqYOF8PHYTC1P4j7KzN0Ocei0YC1NJAxKhv3ZNo6VjP2gjKDjsrQ4ZqOw1R5I1ORrnO73UB8zASRWnTgnNroMm0-CvFpx5jzOATS85dbrN-IBlrhI8sjy8LgM4LdWj2R_CUqhVPD4bL_GPrfit-0TiJcU%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfeDP6OP-Ah_FrQzmW4xEQtTWjRehVG8iuioEnjJ0KHWU_X5fXnSf-w96uB-cRXfamClY9HUDHVZMQxC2lF1rG6sgTBAQNoxRRm_CygglJbfrZ7IffcMiaEhb8VU3bipHseo4CIlsCIWOdyYdJzE4rf1sGY5ANEuwgf_3oe3Bfqx5xU_qsfkzz9Z6t1QOM4RGtLMGE-Ux2LSZOmTG3y5n9fN5brQawTwRdnGBFrc2w%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQd_z0369k7ZYQnjLxh5_H82yF-qUXXvqyiBtvIr4YRhz_bVZusEmDzaGJqYkzyyKWdMB9YH0CsCv0wAeil1G7SOOvLZedfYFRr4vbQTz2kIdmWpRq0UgOp45AzR7Mk4Axsdlt0wAk_mmagXLi7tpmGMEi_ZhLek5nZCS3N3Bi3XF6N30dxojFshgy0oaSY%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfXe9vN8wZlkOKI0ptvd-wRYal7DR-xP90OCelQh5WAUNKxgNkWVrEn9cKb1lN3DvLIpNe9P-KoCuKyycO8xCM7Ee4UJXS6oqAShapHy2ka5mJq2bF3_eZkzhF8cxohFERe5wIb-4PVSrlMkOJ-i-HdiwImb5mafyJPHgXbNXQI2e7Lwyrx4lsgUSZIW77deVfip6Lq80CiyAbzC1IwWparCAC1fLSIlpDBv41R%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfcGCNWXILe1s6w8s9bYNTYE-sHe7Kw2Z2lJVtI913wu3PTxDCugB01viNWHtntZ60yfSKMSHLnjfcTlu_kH9gu3_JNDh7SHR4BCe3wGISSpQYRCSXuxxY1ac8gmtep2r6HRQf5I6hBsP6Bqjw7WIiaQFSJLcQqHy-TujDfSag0ks0n8iBUiwBLSaVOZZK3ysieJ80RJ-WTd-zkB2BqX4bXUmvddVEW2Tv2h8IR%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQe2XhoLsewjIa1tJ7EvVvPndelfGVNUdIGNW2_rlWmSiTmyY-r9l-f6wvC6rxLZD3QM9Xv-U6b0yd3N9QE176c9gD6vp6uDTrFY-WvEOyZ7o0QWwxQ-Ku0kqc1b6zwPBPz1J3uAjqjDFyysFKpMEfg3CVvRFYmOTh8WZ88_rR14ge1FCf9FT5idYniZvilBrcEDZfFV3IHWrtNsxF_gmuZ-ing17IQPgaD2LGo%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcr9rUQzOIPDaEhHwCxHSf8FOw07liu9rKoLThe6MN-bHaty6bhx9FkdcVg8CO9QVhBY6h5zqfGTnXk8Zaxm1JrXBA7spubmGExpPrpssagzYwbS6UV28OrS_pH7uBnveFxuw_INVTwckfbGxJf-Uw9KdCVAO7BBAc-OFERqIrzE-u7iD-8T6yut2tkT-zdC6-RDgNywOEg5aYVyG5ikzQpVvSCVbCz-9QDMRqQcgQ%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQc2IOFBAP1RCit_Uujd8kTqiC3c_KfrGFhGzgyxheLoHp0S6rA98YdIUPUZeVR6MDP4W6DdD6iu3PeEwX3UIClDddxQyTxwZpDqEJX54i54twivkkQF3cfqT6P4ppTNpHHAtApnRZyEoxfqw3XXQbzMZDk3vRZFBElJ_BqEuYzrzDEvfdOumPCV8_uFjI5N6qIxuKcYZLrxK2WkSuN5-uverkcKO_Eftv-Cfg%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQczM-fvZ2Ds97uB6DLBD0aOJGDvOndNBgVLMhM5ALORAeskaLhG_h03EVgpzsVdvz-a1JMFpU7TRUu-cYxOSYGKtxo82JCRRVTlJbB0Rw7S2RPhrd9W_w4OzTUPsIPCsMPZAG-jpWFv2XmWQUeefAwZtdZBABDzDmkuvWX4omjsU_DI7yhPNhHVA-CvScBJQl-kXnl5YOqlAElQj6XmljcToXtoiVcmZhkUQy_0%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdmNTfXZl8_rl9aYrixHGj04nK9ed3YISWrQLIfJvDLVZFxZhmBOqJ8WIHhSDYNnisdIEr3GQmjinAObkCo3tUDPVT5F-K4Mxh_XD8T4llMqAvlNFv1CIaSQcf1WgS1YyprNki4KiioFoMEeUipw0zgUBOqHzez66fE2MNx9VsVuH1WpwaVOnLYFLRRjDO_vKrutIwcHJiQRfrNVCOaaQePvOfFQ8zVV52QLyTH1Zw%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQe5dRFJTuwBf3yG61M40BqcZG8bbiDiXjmqdqccqMZ5G8WYBqh1ES_sGoI6PtcV-G8fmocLIAlj4-kaiuA0R9i2PsUCtg3qS7rZK8RUNNsJ9ih8PYRD3OaahSTXhgAMpX-drPAGyv8UuN31wgBZbvq0Xew6GJ1DwFBnq3L8UKxCXTrWIeSipPmypuCJZUNB-W6eOnGIYeZBpf7-msgKVE5Fm8MQJmInwRkccIAH%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcbJbacf9wzgVrlQ-H6jkfmfcVolCk0TfVV35xz_k8ng9DICn_eP8QdiPbavOicHZz6jRONhxDVvNPg-FNMBA9w9URQpR4xRPFl0y76lsVUgFfbf01iB8cG6LezTf0HCKTa3ZgeTBg1nXefWESCLRxQJhoV--Mntlaiv83aV0Bxe8GwsxU78TggNGJeCjOIVzf9KEYoT8hJ7RI7L0pELYrZMzOYZtgFBDmBxLh4XlA%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdYyfO45arI8lcd4PK350knFhmgFjOY9wDDL3-dOaO--PshksZxLIBgPTYN4DPWQfIJC32wm8k3bIVB0S5XrI9hk-oOEhVzmap7rx_5i3eEvxrWyi9XxwtiWKRH6Cw73ww39S3eRd_UIjkr4nTjlKFJ65eZTjcCwaqhbR4tnEuK15-WcCX48OYRClqqn4hLMN6GL5ccNTpjgelMBaxKMeLCgV5J0HV_OwHcDsgn52c%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfHRXN_3FOaDAHyDzMRoVHnafb4nx7MMhaxTs009pqNT2FRFIJ6RfqQN10xGiQTGAO6xg1WCdcSYVWArSH1gSIFqMFTwt5yjG6g9INIWZESAkKhB0PLdNkCMMLk5diZCtaPKd4duH-jxvMopC7iNhWKDm2LB1Fyk-fWJ65pxZanyN-sk-tphbF8Rw6VdtQr24KBceR0DO9jQRE_Me_l-576EtxE2PfNEZNrl-miWpg%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfAIMvCa3tcyGWC1WTG0kOIQFy8PIJ1sq4lTG57ESrPxsgqfaO7SOmP672AmS-R3mwnKyWhCMFjaBVoGC55LeXCh7RBolHksgccO3K2LmXzWvUVWCGxtXrD0DQA5Va87kdr6gXP8r-E9yHE-OqJ43ck8MwfqIbEEUXYTanaWHBjcVKW6rHfGXkagFuuaDxeXtc29UN1AKXFK3JmmkO0JZgLiHOZuEvz0lUNsN1tVL0%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfuOTOQqW8OInhvdk-QYe9k2zP9re-cOsvb452P0AKVcdaec1QTksF2acghM8LKz_smDgoHR7lHflAIbCalsK9azT-zDGcJqm0tXIwuksuSnWGDoZzFa5anMtyoHQpwjdv42PqPwMeWKh2p_zdo_djuwPraeidkbiayWFigXqT44-8W4nPoBzvPP1PHmD3C6t_S7H1MzHHwiQLKJVA1MikmzP50E9h0FhO7a7OUoug%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcK-kB7WXdzGCMnpJddyIx1PQRI-9vPb8UjrWNjAkUOYEEk1haVCWoDrbGygeVJfsb3xVu9ztjeB9DdaYoxsJxVkeZL2yr7gD8ikPsiEAB6DAGr2vcme5HQbWpyaKIHyJEtl8FXO7bcn_Wgz9RlW8A-VoG7cpXfyP0RejYw1nv4inYwTlV6vFSKBWLQACs3rK6tW-H9EfC0xOMB3ntfNc2W320S-bvWWyf_p51v%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdo4SauUAOcBO5vKCc5imNOlZqaFzWbqACJ1tbnO-Ze-FY_rMnHB5gQXsnXwKff6FiE4TTVkbpVEwC4h6IbCSRZtqm9FU1Wo7qrG_skLAzI0LsftTcQ-GNi9PQ_cTHjGV1D2ozMlQYsT-cXAuF93TN23cH69Ds-yB1tyX_1fxBy_au2ZWs6sZJU9NQEDuZY63tEoN7dqsF-WayhMexQqHXpEhZasBsiwta8W9B500E%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfnucDp_4FUBLjAOE-vq1V4awjgWNLscv9II-Hk5dr0IjQrqr1QXT8ycikRZHQOLna4sWXBXO2COke8oeIF1buFLGHm1v9FeJy-qsih80_TMhjxzimIMlDu-7p6oaK7kbt-No9nPSOFZMFxpaurP01Y6Q6PQqwh93mw5qcRsY1cdVs9LSPjR4EeUx0V9vi7NaBKOhvmCD37aBeLcyo7qFrxk1pPTkZSB_q5gHRR%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQf5QzEbRyIp97q9rgwVz67A3ezCopeLFBvc27MA2W1pV6bJp59vdMdIshsEZfWX8VFH3faJbUtFmsx6tbC75NyLPenFtv7cm5I-f6VnTIBHG5Z0Z3i3Tb4prodgXdGICx4iyEnehcsEMv1wFg5u-HK0TjAZa5t7cc0BeALEfNvmVOBAnWw9ZiLEAcayk_2XCekecKwG9q5rjLXjWmf_ekZAcZqm5ao3E-sa2NXK6tg%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcyOVkCL_hzMiKXJ27b77JGcg_suGUPZWm_PW9AuPhioYxZx3FV4xgmm0SM7Mgt79bZI8t5V_etThcraucA_-2uJRvHBmUgDA2A_bq3FF4__-BvgnHGETtUF5GlTRefIUKo307RSUwPntV_5N0QgkRvgNoiF4tJ6lVTqEH-bOocTabhuxVUWk6BFwviDGPhxGRQheRlDrmwrfB2-3BfqnGVba_0fsWgh6ZexEzZ8bk%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcVzhcXf2ze3PcEMfTKxNasReKH5JKMAsw9OxnHteZ_RIO75MNWoqcOUVZ_VfX8E2ztze6vTWYAgOJV6RZd_fosDpq7SAUYGH0tewnkCAjezUrnj7vx4_TFk3VkyHufDSdONo9vowBPMf5kdPVlfXGhfTNamlcgxQe-4wpwFjPFWjC4Fvk78-pH15ywwlCsea20o43f2SU7fEXQZL7jWN5TI3a8MmX14_tXdmCKDbo%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcZPuWy2oSVm4p4eJxyEtFm0Q2lTK1XAPoH5sHgEweWEaYTivF9uxKErEcV_4Rtqs7gC-ePxRHw5xaQMNYwhtwFcPUKZdDFbxi56fF-lTbjpLvoo3BbpwM74v4shXSC0t6sVeMM8XdxRQ-fclyZsyYHX0KqgtuMFCal-JYwafxpUxn9N0hCgSpbUst9aUlTJd_1gz-6JKTvgrjax23S1JQIuaPmrsvjL_OIm-e-CVM%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdmF65R-B6JufLjF3WBewNMPzNneGGYfns317uttYHda7qkpn3HRnEnJMTLLNoa_tEvYgsjs3CugUGhxWVM8iFthp-dqksRTCx9k71flZ4XA2A9cdbYdimo1-ngdiT5ENC3Em0PEmdgwTHBFpbdDCwzIRR3PlvtMT6CKfMcbykYE2_jrnPIRvBnZwBJYGyOZO3ts1hStGXZshfl2QwduKk7hHjbsmjjGhygmScwW54%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQer-1KaKlLXOU41ZomuoNAnaSfXGoviNI_LoCDxV588hY59-0y_xm2XN-j18cvwgBq7zmjdf83C489YjVXfWafxkTLy2GlyB4J2uBRRxTmCxU2WER6RLSdJCMHxxSai94vogyTcZrSqpqFch1V8SF0sZUX0jaPS65q7XQ8eSu6zn0qNaxrkzC_MfZoSRNj1ow2fHlBqsU_IwprzbFW6QHS1j_sud7GfAaWOq_XP%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfYY6d6M4k5hz-sAjg_1YOguZBJUd9vdKN-R5jonGdgPIXTCM9tI3gaSkkHZyTZrVCwLKO-kV88Pn-XoDCRuqEmPn6_OQA24xhDLcR6V9f8SVA8JqH7HnVKN0L2kZziXFt4LkaxG1aXKCjOrb0XwppWMRvIvaGg1JT_rtBz0NeyCbHlZN6pSfR7gdrBwHFPNjtni04l1vn15KoqinpVwGWckNJIxkr6dhjKd6eY5p4%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcbd87iWWMbFom5E6A-ib6r_hohPrzYZ1xJMs-0qjcuHPCB89sL9pJG88uckRk93hSsJmoO7CTJXR_WJ6-BbceJFrv23hQGzObKqgKNjAVwjy90n_olmiAkLtosnnRqExVLFHddvNkIqH-Gc0w5ajYmKCBhFfXILzYqt-voZO5hxMYqcTXkYfaIIxh16d4YyTx3GAqp9cTdHbD5A8Vn89Oa4lqP5xnj6zcaW3PBxCk%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfAaKMLngPWxzKXj1d91CYDmMsEWMxvQM4Qx5clQnQ-bP4N-9MZCBYn3XK9Vz6yRLclqtocWyFvqRzU_4F4dxHxim7hbrc2AHZSWzCGtpreuaO27GkYQHRDQjUmsuaOm4dXXxhBQckW2BWsYUT5lPGIrrwCT2yxRIBPMPHAxxSDNWKkDN0mhURJIYipQqG4jhiRwJYGoSxW_QVgD6LjojGC_8E7bbT7WjjQccXw%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQd1RGSHrxNIealyIUS74FhCNUHKqySBooBGryND3kk8U2r8XOqJImkdGuneF7bl3SFR116Fe346luhzDaWHoj_mrd288wvjkz-qxqEcsvmoy29DIVQhAAzhH5SYVgZFaIaPBkXHMM73EkESnUngbFhXblaRWYu9_S6oIKgeFrOoyzUgNfu4WAb94T0Qhe0%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQe0ZjNGBtz5MDVFpkYUQ42xC3Ri3Cy0lCr0KCLxNSCtrxSFdl6eWYBsveryshqLgq9P6jLqyNmxIfbjwms4rRn0PWyOGuSwUbPO7I5vt6OvWMaslM8AmQvRyDKI6mQ1H3pOJ7M4puIG6lF_VMAvG-rFOj-6y5kNo7d_wCNM9jQfGpkRvW9yMjEeOCkVvB3nkC0bzC67ygCICt-BMva0zoeMbVdaEPMYYp1NIabz%3Dw1280", "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQf42G8pgUopa032EBKVJaMxi859k5yVTP5wgVYtI9XpPRX_Z0IIgK2iGIemJp45Qv0xg1Sv0UkVjZ2g6sbd8LKvZPJcjiIjOXEulLjkLRrbgQjItFJ5XHeTypYJiJd3oOmHpzP5DvnVBNow9YozjHzRvh_KIO3viuvq4DdzqjFAZ7Zci7chmZ9eChDTBY8ZV0TD-mLfd9LxykofdF2nDJ6heaYzZC2vsTAnSNU7C6w%3Dw1280"];
 const staffDirectory=[["Administrator", "ARPITA MONDAL", "S.I. of Schools, Illambazar New Circle, Koyra, Birbhum", 0], ["AHM cum Teacher-in-Charge", "DEBENDRA BIJOY MUKHERJEE", "M.Sc. (Zoo), B.Ed.", 1], ["Assistant Teacher", "SK SUKUR ALI", "M.Sc. (Phys), B.Ed. · MDM Nodal Teacher", 2], ["Assistant Teacher", "BHADRA PAL", "M.A. (Phil), B.Ed.", 3], ["Assistant Teacher", "RAKIB ROUSON", "M.A. (Eng), B.Ed. · Sarathi Nodal Teacher", 4], ["Assistant Teacher", "MALAY KUMAR MAJI", "B.P.Ed.", 5], ["Assistant Teacher", "GOUTAM KONAR", "M.A. (Geo), B.Ed.", 6], ["Assistant Teacher", "AVAS SALAM", "M.A. (Hist), B.Ed. · Member, Purchase Committee", 7], ["Assistant Teacher", "MANORANJAN SARKAR", "M.A. (Hist), B.Ed.", 8], ["Assistant Teacher", "MANIKA CHATTOPADHYAY", "M.A. (Eng), B.Ed. · WIFS Nodal Teacher", 9], ["Assistant Teacher", "BHAKTI BHUSAN SARDAR", "B.Ed. with W.Ed.", 10], ["Assistant Teacher", "KOUSHIK MONDAL", "M.Sc. (Phys), B.Ed. · Shikshashree Nodal Teacher", 11], ["Assistant Teacher", "MD UMMAR GAZI", "B.A. (Beng), B.Ed. · Member, Purchase Committee", 12], ["Assistant Teacher", "ASIT BARAN PAL", "B.Sc. (Pure), B.Ed.", 13], ["Assistant Teacher", "BITAN MAITY", "M.A. (Edcn), B.Ed.", 14], ["Assistant Teacher", "ZIAUL MONDAL", "B.Sc. (Bio), B.Ed.", 15], ["Assistant Teacher", "AZIZUR RAHAMAN", "B.A. (Eng), B.Ed. · NTB Nodal Teacher", 16], ["Assistant Teacher", "MADHUMITA CHAKRABORTY", "M.A. (Beng), B.Ed.", 17], ["Assistant Teacher", "SOMA SEN", "B.A. (Geo), B.Ed.", 18], ["Assistant Teacher", "AMINA KHATUN", "B.A. (Beng), B.Ed. · Member, Purchase Committee", 19], ["Assistant Teacher", "RAKIB ROUSON", "M.A. (Eng), B.Ed. · Sarathi Nodal Teacher", 20], ["Assistant Teacher", "NUR WASHIM NAWAZ", "M.A. (Pols), B.Ed. · NTB Nodal Teacher", 21], ["Assistant Teacher", "ARUP MONDAL", "B.Sc. (Grad-Chem), B.Ed. · OASIS Nodal Teacher", 22], ["Assistant Teacher", "ABHIJIT MALI", "B.A. (Hindi), B.Ed. · MDM Nodal Teacher", 23], ["Vocational Trainer", "ANISUR RAHAMAN MONDAL", "BCA · NSP Nodal Teacher", 24], ["Vocational Trainer", "NAZRIN BANU", "Diploma in BW", 25], ["ICT Instructor", "MONOJ GOPAL GHOSH", "Diploma in Computer Education · Kanyashree Nodal Teacher", 26], ["Para Teacher", "ARADHANA PAL", "B.A. (Beng), B.Ed.", 27], ["Para Teacher", "BIKASH CHANDRA GARAIN", "B.A. (Hist), B.Ed.", 28], ["Para Teacher", "MD SIFAT ZAMIL", "B.Sc. (Bio), B.Ed.", 29], ["Para Teacher", "MUMTAZ", "B.A. (Eng), B.Ed.", 30]];
