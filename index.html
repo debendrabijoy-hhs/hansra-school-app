@@ -415,7 +415,10 @@ setTimeout(function(){
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://xmuhtezplercmdveqgtt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_PzNWX59_lpqmbszlNAwyKQ_nc1ngaS9';
-const ADMIN_EMAIL='debendrabijoy@gmail.com';\nconst STAFF_MARKS_EMAILS=["debendrabijoy@gmail.com", "goukana@gmail.com", "koushikmondalhhs@gmail.com", "sukur.ali.76@gmail.com", "ziaulmondal@gmail.com", "avassalam@gmail.com", "rakibrouson@gmail.com", "1st.abhijit@gmail.com", "aranyaermajhemegh@gmail.com", "aradhanapal1633@gmail.com", "arup24216@gmail.com", "palasit6@gmail.com", "azizurrah1982@gmail.com", "bhadrapal73@gmail.com", "bhaktibhusansardar4193@gmail.com", "bikashchandragarain@gmail.com", "hansrabitan06@gmail.com", "madhumitachakraborty05041987@gmail.com", "malaygargi78@gmail.com", "manikachattopadhyay2@gmail.com", "manoranjanmuk@gmail.com", "sifatzamil@gmail.com", "ummargazi@gmail.com", "ghoshmonojgopal57@gmail.com", "mumtazzamil@gmail.com", "nwnawaz@gmail.com", "sm86670@gmail.com", "sailen.banjee@gmail.com"];\nfunction isAuthorizedMarksStaff(user=currentUser){return STAFF_MARKS_EMAILS.includes(String(user?.email||'').trim().toLowerCase());}\n
+const ADMIN_EMAIL='debendrabijoy@gmail.com';
+const STAFF_MARKS_EMAILS=["debendrabijoy@gmail.com", "goukana@gmail.com", "koushikmondalhhs@gmail.com", "sukur.ali.76@gmail.com", "ziaulmondal@gmail.com", "avassalam@gmail.com", "rakibrouson@gmail.com", "1st.abhijit@gmail.com", "aranyaermajhemegh@gmail.com", "aradhanapal1633@gmail.com", "arup24216@gmail.com", "palasit6@gmail.com", "azizurrah1982@gmail.com", "bhadrapal73@gmail.com", "bhaktibhusansardar4193@gmail.com", "bikashchandragarain@gmail.com", "hansrabitan06@gmail.com", "madhumitachakraborty05041987@gmail.com", "malaygargi78@gmail.com", "manikachattopadhyay2@gmail.com", "manoranjanmuk@gmail.com", "sifatzamil@gmail.com", "ummargazi@gmail.com", "ghoshmonojgopal57@gmail.com", "mumtazzamil@gmail.com", "nwnawaz@gmail.com", "sm86670@gmail.com", "sailen.banjee@gmail.com"];
+function isAuthorizedMarksStaff(user=currentUser){return STAFF_MARKS_EMAILS.includes(String(user?.email||'').trim().toLowerCase());}
+
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 window.__hhsAuthModuleReady=true;
 let currentUser=null, currentName='', chatChannel=null, selectedStudentId='';
