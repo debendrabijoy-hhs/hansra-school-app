@@ -322,7 +322,7 @@ async function loadMessages(){
  const {data,error}=await query;
  if(error){status('Could not load messages: '+error.message);return}
  const box=$('chatMessages');
- box.innerHTML=(data||[]).map(m=>`<div style="background:${m.sender_id===currentUser.id?'#e5f2ea':'#fff'};border:1px solid #e1e9e4;border-radius:10px;padding:9px;margin:7px 0"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:11px;flex:1">${escapeHtml(m.sender_name||m.sender_email||'User')}</b>${isAdmin()?`<button type="button" class="btn secondary" data-delete-message="${m.id}" style="padding:5px 8px;font-size:11px">Delete</button>`:''}</div><div style="font-size:13px;white-space:pre-wrap;margin-top:4px">${escapeHtml(m.body)}</div><small style="color:#65736e">${new Date(m.created_at).toLocaleString('en-IN')}</small></div>`).join('')||'<p class="muted">No messages yet. Start the conversation below.</p>';
+ box.innerHTML=(data||[]).map(m=>`<div style="background:${m.sender_id===currentUser.id?'#e5f2ea':'#fff'};border:1px solid #e1e9e4;border-radius:10px;padding:9px;margin:7px 0"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:11px;flex:1">${escapeHtml((m.sender_email||'').toLowerCase()===ADMIN_EMAIL?'School Admin':(m.sender_name||m.sender_email||'User'))}</b>${isAdmin()?`<button type="button" class="btn secondary" data-delete-message="${m.id}" style="padding:5px 8px;font-size:11px">Delete</button>`:''}</div><div style="font-size:13px;white-space:pre-wrap;margin-top:4px">${escapeHtml(m.body)}</div><small style="color:#65736e">${new Date(m.created_at).toLocaleString('en-IN')}</small></div>`).join('')||'<p class="muted">No messages yet. Start the conversation below.</p>';
  if(isAdmin()) box.querySelectorAll('[data-delete-message]').forEach(btn=>btn.addEventListener('click',()=>deleteOneMessage(btn.dataset.deleteMessage)));
  box.scrollTop=box.scrollHeight;
 }
@@ -353,7 +353,7 @@ async function sendChatMessage(){
    student_id:targetStudentId,
    sender_id:currentUser.id,
    sender_email:currentUser.email,
-   sender_name:currentName||currentUser.user_metadata?.full_name||currentUser.email,
+   sender_name:isAdmin()?'School Admin':(currentName||currentUser.user_metadata?.full_name||currentUser.email),
    body
   };
   const insertPromise = supabase.from('hhs_chat_messages').insert(payload);
