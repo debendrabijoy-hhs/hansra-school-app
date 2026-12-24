@@ -70,7 +70,9 @@
 <button class="tile" data-open="apaar"><span class="symbol">🪪</span><strong>APAAR ID</strong><small>APAAR ID module</small></button>
 <button class="tile" data-open="staff"><span class="symbol">👩‍🏫</span><strong>Staff Section</strong><small>Staff portal</small></button>
 <button class="tile" data-open="management"><span class="symbol">🏫</span><strong>Management</strong><small>School administration information</small></button>
-<button class="tile" data-open="icard"><span class="symbol">🪪</span><strong>I-Card / Document Request</strong><small>Identity card and document services</small></button>
+<button class="tile" data-open="icard-soon"><span class="symbol">🪪</span><strong>I-CARD</strong><small>COMING SOON</small></button>
+<button class="tile" data-open="find-details-soon"><span class="symbol">🔎</span><strong>FIND YOUR DETAILS</strong><small>COMING SOON</small></button>
+<button class="tile" id="marksEntryTile" data-open="marks-soon" style="display:none"><span class="symbol">📝</span><strong>MARKS ENTRY PORTAL</strong><small>For Authorized Staff Only · COMING SOON</small></button>
 <button class="tile" data-open="help"><span class="symbol">✦</span><strong>HHS AI Help Desk</strong><small>School-related assistance</small></button>
 <button class="tile" data-group="scholarships"><span class="symbol">✦</span><strong>Scholarships</strong><small>Kanyashree, SARATHI, SHIKSHASHREE</small></button>
 <button class="tile" data-open="downloads"><span class="symbol">↓</span><strong>Downloads & Forms</strong><small>School and board forms</small></button>
@@ -244,7 +246,7 @@ function hhsMiscOpen(){
 function hhsMiscRender(){
  const box=document.getElementById('detailLinks');
  const tabs=HHS_MISC_CATEGORIES.map(c=>
-  '<button type="button" class="btn '+(c.sheet===hhsMiscSelected?'':'secondary')+'" data-hhs-misc-tab="'+hhsMiscEscape(c.sheet)+'" style="white-space:normal">'+c.icon+' '+hhsMiscEscape(c.label)+'</button>'
+  '<button type="button" class="btn '+(c.sheet===hhsMiscSelected?'':'secondary')+'" data-hhs-misc-tab="'+hhsMiscEscape(c.sheet)+'" style="display:block;width:100%;text-align:left;white-space:normal;margin:7px 0;padding:13px 16px">'+c.icon+' &nbsp;'+hhsMiscEscape(c.label)+'</button>'
  ).join('');
  const rows=hhsMiscCache[hhsMiscSelected]||[];
  const cards=rows.length?rows.map(row=>{
@@ -259,7 +261,7 @@ function hhsMiscRender(){
   if(String(row.print).toUpperCase()==='YES'&&file)buttons.push('<a class="btn secondary" href="'+hhsMiscEscape(file)+'" target="_blank" rel="noopener">Print</a>');
   return '<div class="contact-card" style="margin:10px 0"><div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:25px">'+icon+'</span><div style="flex:1;min-width:0"><h3 style="margin:0 0 5px">'+hhsMiscEscape(row.fileName)+'</h3><p class="muted" style="margin:0">'+hhsMiscEscape(row.description||row.chapter||'')+(row.type?' · '+hhsMiscEscape(type):'')+'</p><div class="actions" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'+buttons.join('')+'</div></div></div></div>';
  }).join(''):'<div class="contact-card"><p>No published files are available in this section yet.</p><p class="muted">Please check again later.</p></div>';
- box.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">'+tabs+'</div>'+
+ box.innerHTML='<div style="display:flex;flex-direction:column;gap:2px;margin-bottom:16px">'+tabs+'</div>'+
   '<div id="hhsMiscStatus" class="muted" style="margin:0 0 10px;font-size:12px">Select a section to view available files.</div>'+
   '<div>'+cards+'</div>'+
   '<div class="actions" style="margin-top:14px"><button type="button" class="btn secondary" id="hhsMiscRefresh">↻ Refresh</button></div>';
@@ -311,8 +313,15 @@ function hhsMiscLoad(silent){
 }
 function openMiscellaneous(){hhsMiscOpen();}
 
+function openComingSoon(key){
+ const names={'icard-soon':'I-CARD','find-details-soon':'FIND YOUR DETAILS','marks-soon':'MARKS ENTRY PORTAL'};
+ const title=names[key]||'Service';
+ hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');
+ $('detailTitle').textContent=title;
+ $('detailLinks').innerHTML='<div class="contact-card" style="text-align:center;padding:30px 18px"><div style="font-size:38px;margin-bottom:10px">⏳</div><h3 style="margin:0 0 8px">COMING SOON</h3><p class="muted">This service will be available here soon.</p></div>';
+}
 function openExternalService(url){const w=window.open(url,'_blank','noopener,noreferrer');if(!w){window.location.href=url}}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.open;if(k==='contact'){openContact();return}if(k==='management'){openManagement();return}if(k==='chat'){window.dispatchEvent(new Event('hhs-open-chat'));return}if(k==='miscellaneous'){openMiscellaneous();return}if(['whatsapp','telegram'].includes(k)){openExternalService(URLS[k]);return}const s=services[k];if(!s)return;openPage(s[1],s[0])}));document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>openGroup(b.dataset.group)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.open;if(k==='marks-soon'&&!isAuthorizedMarksStaff()){loginStatus('This portal is available only to authorized staff Gmail accounts.');return}if(['icard-soon','find-details-soon','marks-soon'].includes(k)){openComingSoon(k);return}if(k==='contact'){openContact();return}if(k==='management'){openManagement();return}if(k==='chat'){window.dispatchEvent(new Event('hhs-open-chat'));return}if(k==='miscellaneous'){openMiscellaneous();return}if(['whatsapp','telegram'].includes(k)){openExternalService(URLS[k]);return}const s=services[k];if(!s)return;openPage(s[1],s[0])}));document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>openGroup(b.dataset.group)));
 document.getElementById('detailBack').onclick=goBackGroup;document.getElementById('backBtn').onclick=goHome;document.getElementById('homeBtn').onclick=goHome;document.getElementById('reloadBtn').onclick=()=>{try{frame.contentWindow.location.reload()}catch(e){frame.src=frame.src}};document.getElementById('chatBack').onclick=goHome;
 function openContact(){hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');document.getElementById('detailTitle').textContent='Contact HANSRA HIGH SCHOOL';const box=document.getElementById('detailLinks');box.innerHTML=`<div class="contact-card"><h3>ASSISTANT HEADMASTER CUM TEACHER IN CHARGE</h3><p><b>+91 92462 95041</b></p><p><span class="tag">WhatsApp 24 × 7</span> &nbsp; Call during office hours only</p><div class="actions"><a class="btn" href="https://wa.me/919246295041" target="_blank" rel="noopener">WhatsApp</a><a class="btn secondary" href="tel:+919246295041">Call</a></div></div><div class="contact-card"><h3>SCHOOL ADDRESS</h3><p>Vill – Hansra, P.O. – Hansra, Dist. – Birbhum, West Bengal, PIN – 731214</p><a href="https://www.google.com/maps/search/?api=1&query=Hansra+High+School%2C+Hansra%2C+Birbhum%2C+West+Bengal+731214" target="_blank" rel="noopener">View address on map ↗</a></div><div class="contact-card"><h3>EMAIL</h3><p><a href="mailto:hansrahs@gmail.com">hansrahs@gmail.com</a></p></div><div class="contact-card"><h3>SCHOOL WEBSITE</h3><p>Visit the official Hansra High School website.</p><a class="btn" href="https://www.hansrahs.in/" target="_blank" rel="noopener">Go to School Website ↗</a></div><div class="contact-card"><h3>LANDLINE PHONE</h3><p><a href="tel:03463295041">03463 – 295041</a></p><p class="muted">Office time: 10:50 AM – 4:30 PM</p></div><div class="contact-card"><h3>SCHOOL IDENTIFICATION</h3><p>School DISE Code: <b>19080201705</b></p><p>Index No.: <b>I1-057</b></p><p>HS Code: <b>115155</b></p><div class="actions"><button class="btn secondary" onclick="navigator.clipboard?.writeText('School DISE Code: 19080201705\\nIndex No.: I1-057\\nHS Code: 115155')">Copy Codes</button></div></div>`}
 document.getElementById('searchBox').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hidden',q&&!t.innerText.toLowerCase().includes(q)));document.querySelectorAll('.group-title').forEach(h=>{const n=h.nextElementSibling;h.classList.toggle('hidden',q&&n&&!Array.from(n.querySelectorAll('.tile')).some(t=>!t.classList.contains('hidden')))})});
@@ -406,7 +415,7 @@ setTimeout(function(){
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://xmuhtezplercmdveqgtt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_PzNWX59_lpqmbszlNAwyKQ_nc1ngaS9';
-const ADMIN_EMAIL='debendrabijoy@gmail.com';
+const ADMIN_EMAIL='debendrabijoy@gmail.com';\nconst STAFF_MARKS_EMAILS=["debendrabijoy@gmail.com", "goukana@gmail.com", "koushikmondalhhs@gmail.com", "sukur.ali.76@gmail.com", "ziaulmondal@gmail.com", "avassalam@gmail.com", "rakibrouson@gmail.com", "1st.abhijit@gmail.com", "aranyaermajhemegh@gmail.com", "aradhanapal1633@gmail.com", "arup24216@gmail.com", "palasit6@gmail.com", "azizurrah1982@gmail.com", "bhadrapal73@gmail.com", "bhaktibhusansardar4193@gmail.com", "bikashchandragarain@gmail.com", "hansrabitan06@gmail.com", "madhumitachakraborty05041987@gmail.com", "malaygargi78@gmail.com", "manikachattopadhyay2@gmail.com", "manoranjanmuk@gmail.com", "sifatzamil@gmail.com", "ummargazi@gmail.com", "ghoshmonojgopal57@gmail.com", "mumtazzamil@gmail.com", "nwnawaz@gmail.com", "sm86670@gmail.com", "sailen.banjee@gmail.com"];\nfunction isAuthorizedMarksStaff(user=currentUser){return STAFF_MARKS_EMAILS.includes(String(user?.email||'').trim().toLowerCase());}\n
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 window.__hhsAuthModuleReady=true;
 let currentUser=null, currentName='', chatChannel=null, selectedStudentId='';
@@ -417,6 +426,7 @@ function unlockApp(user){
  currentName=user.user_metadata?.full_name||user.email?.split('@')[0]||'User';
  $('appLogin').style.display='none';
  $('homeIdentity').textContent=isAdmin()?'School Admin':'User - '+currentName;
+ $('marksEntryTile').style.display=isAuthorizedMarksStaff(user)?'':'none';
  $('chatIdentity').textContent='Signed in as '+user.email;
  $('chatVerificationTag').textContent=isAdmin()?'SCHOOL ADMIN VERIFIED':'EMAIL VERIFIED';
 }
@@ -425,6 +435,7 @@ function lockApp(){
  $('appOtpArea').classList.add('hidden');
  $('appLoginOtp').value='';
  currentUser=null;
+ if($('marksEntryTile'))$('marksEntryTile').style.display='none';
  selectedStudentId='';
  if(chatChannel){supabase.removeChannel(chatChannel);chatChannel=null}
 }
