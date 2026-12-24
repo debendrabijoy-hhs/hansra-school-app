@@ -70,12 +70,67 @@
 .glance-staff strong{font-size:15px;display:block;margin-bottom:3px;color:#174b3a;letter-spacing:.4px}
 .kny-instructions{background:linear-gradient(145deg,#fffdf4,#f0f7ef);border:1px solid #e5e4ca;border-radius:14px;padding:14px;margin-bottom:14px;color:#263a30}
 .kny-instructions h3{font-size:14px;color:#174c3a;margin:0 0 9px}.kny-instructions p,.kny-instructions li{font-size:12px;line-height:1.55}.kny-instructions ol{padding-left:20px;margin:7px 0}.kny-instructions a{color:#17634b;font-weight:700}
-.shiksha-card{background:linear-gradient(145deg,#fff8e9,#eef6ed);border:1px solid #e7dfc4;border-radius:14px;padding:15px;margin-bottom:12px}.shiksha-card h3{color:#24513d;font-size:14px;margin:0 0 9px}.shiksha-card li{font-size:12px;line-height:1.55;margin:4px 0}
+/* Bright, student-friendly Shikshashree section */
+.shiksha-card{background:linear-gradient(135deg,#fff4c7 0%,#e3f8ed 48%,#e9e8ff 100%);border:1px solid #d5e8d9;border-radius:17px;padding:16px;margin-bottom:13px;box-shadow:0 5px 16px rgba(24,82,62,.08)}
+.shiksha-card h3{color:#174f43;font-size:15px;margin:0 0 11px;padding:9px 11px;background:linear-gradient(90deg,#d6f4e5,#e2efff);border-radius:10px;border-left:4px solid #16a085}
+.shiksha-card ol{padding-left:29px;margin:8px 0 0}
+.shiksha-card li{font-size:13px;line-height:1.55;margin:6px 0;padding:5px 8px;background:rgba(255,255,255,.72);border-radius:8px;color:#263b36}
+.shiksha-card li::marker{color:#087f69;font-weight:800}
+.shiksha-eligibility{background:linear-gradient(100deg,#ffe18a,#ffd1a8 52%,#f8c9df);border:1px solid #f0c77c;border-left:5px solid #e18a20;border-radius:11px;padding:12px;margin:0 0 14px;color:#603c13;font-size:14px;font-weight:850;line-height:1.55;box-shadow:0 3px 9px rgba(157,105,28,.10)}
+.shiksha-download{background:linear-gradient(100deg,#d8f5e8,#dceaff 55%,#f4e0ff)!important;border:1px solid #b9d9d6!important;box-shadow:0 4px 12px rgba(31,94,82,.10)}
+.shiksha-download .symbol{background:#c3efdc!important;color:#12634e!important;border-radius:12px;padding:9px}
+.shiksha-download strong{color:#174f43;font-size:14px}.shiksha-download small{color:#4d6d68}
 .staff-menu{display:grid;gap:9px}.staff-menu .linkrow{width:100%;text-align:left}
 .leave-list{display:grid;gap:8px;margin-top:10px}
 .leave-link{display:flex;align-items:center;gap:10px;padding:13px;border-radius:12px;background:#fff;border:1px solid #e1e9e4;color:#173f32;text-decoration:none}
 .leave-link strong{font-size:13px}.leave-link small{display:block;color:#65736e;font-size:10px;margin-top:3px}
-@media(min-width:560px){.glance-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Compact school overview: keep the information visible without dominating the home screen */
+.at-glance{margin:8px auto 0;padding:0 10px}
+.glance-card{padding:10px;border-radius:15px;box-shadow:0 3px 12px #123b3210}
+.glance-head{gap:6px;margin-bottom:8px}
+.glance-head h2{font-size:14px;letter-spacing:.15px}
+.glance-head span{font-size:9px;padding:4px 8px}
+.glance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.glance-item{padding:8px 6px;border-radius:10px;min-height:62px;display:flex;flex-direction:column;justify-content:center}
+.glance-item b{font-size:16px;line-height:1.15}
+.glance-item small{font-size:10px;margin-top:3px;line-height:1.2}
+.glance-staff{margin-top:7px;padding:8px 6px;border-radius:10px;font-size:11px;line-height:1.55}
+.glance-staff strong{font-size:11px;margin-bottom:2px;letter-spacing:.25px}
+@media(min-width:560px){.glance-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.glance-item{min-height:68px}}
+/* Brighter school-building photo with a restrained dark veil for legible white text */
+.hero{background-image:linear-gradient(120deg,rgba(8,42,33,.52),rgba(18,82,57,.40)),url('https://drive.google.com/thumbnail?id=1ZLU0dn-iNNSYe0Cj_h0TeaJ_t4b76v1W&sz=w1600');background-position:center 42%;background-size:cover;background-repeat:no-repeat;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.hero .btn{text-shadow:none}
+
+
+
+/* Cheerful, brighter LANDING PAGE palette — scoped to home screen only */
+#home{background:linear-gradient(180deg,#fff9e9 0%,#f2fbff 42%,#f8f3ff 100%)}
+#home .hero{background-image:linear-gradient(115deg,rgba(7,55,47,.62),rgba(19,105,83,.40)),url('https://drive.google.com/thumbnail?id=1ZLU0dn-iNNSYe0Cj_h0TeaJ_t4b76v1W&sz=w1600');border-radius:0 0 25px 25px;box-shadow:0 5px 18px rgba(12,76,62,.16)}
+#home .logo{border-color:#ffd76a;box-shadow:0 0 0 4px rgba(255,215,106,.22)}
+#home .sub{color:#fff4cf;opacity:1}
+#home .welcome{color:#fff;}
+#home .at-glance .glance-card{background:linear-gradient(120deg,#fff0b8 0%,#d8f7e9 48%,#e8e1ff 100%);border-color:#cce8d8;box-shadow:0 5px 18px rgba(54,94,79,.12)}
+#home .glance-head h2{color:#145b4b}
+#home .glance-head span{background:#ffe08a;color:#75500b;border:1px solid #f4ce63}
+#home .glance-item{background:linear-gradient(145deg,#fff 0%,#f5fffb 100%);border-color:#cce9df;box-shadow:0 3px 9px rgba(33,91,75,.10)}
+#home .glance-item b{color:#087e68}
+#home .glance-staff{background:linear-gradient(105deg,#c9f3df,#d9eaff,#ffe2c7);border-color:#b9dfd4;color:#174c43}
+#home .glance-staff strong{color:#075d4c}
+#home main{background:transparent}
+#home .section-title{color:#174f78;font-weight:900}
+#home .search{border:1.5px solid #b9dfe4;background:#fff;box-shadow:0 3px 12px rgba(39,113,128,.08)}
+#home .group-title{color:#a05c13;background:linear-gradient(90deg,#ffedbd,#e5f8ed);padding:8px 11px;border-radius:10px;border-left:4px solid #f4b83f}
+#home .tile{border-width:1.5px;box-shadow:0 4px 13px rgba(48,83,91,.10);}
+#home .tile:nth-child(6n+1){--tile-bg:#e2f8ed;--tile-border:#aee2ca;--tile-icon:#bcebd4;--tile-ink:#08765c}
+#home .tile:nth-child(6n+2){--tile-bg:#fff0c9;--tile-border:#f2d78b;--tile-icon:#ffe29b;--tile-ink:#94610a}
+#home .tile:nth-child(6n+3){--tile-bg:#f1e8ff;--tile-border:#d9c4f4;--tile-icon:#e0cefa;--tile-ink:#7043a1}
+#home .tile:nth-child(6n+4){--tile-bg:#e1f3ff;--tile-border:#b8ddf4;--tile-icon:#c6e8fc;--tile-ink:#246d9b}
+#home .tile:nth-child(6n+5){--tile-bg:#ffe9df;--tile-border:#f4c9b5;--tile-icon:#ffd5c3;--tile-ink:#a34d2c}
+#home .tile:nth-child(6n){--tile-bg:#f1f5d9;--tile-border:#dce5a9;--tile-icon:#e5edb9;--tile-ink:#66751d}
+#home .tile strong{color:#263c39;font-weight:800}
+#home .tile small{color:#526b67}
+#home .tile:active{filter:brightness(.97)}
+#home footer{color:#55716a}
 
 </style></head>
 <body>
@@ -258,7 +313,7 @@ function openLeaveOrders(){
 }
 function openShikshashree(){
  hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');document.getElementById('detailTitle').textContent='SHIKSHASHREE';
- document.getElementById('detailLinks').innerHTML='<div class="shiksha-card"><h3>📋 যে যে ডকুমেন্ট ফর্ম এর সাথে জমা দিতে হবে</h3><ol><li>স্কুল আই কার্ডের জেরক্স।</li><li>স্কুলের ভর্তির রসিদ-এর জেরক্স।</li><li>আধার কার্ডের জেরক্স।</li><li>ব্যাঙ্ক একাউন্টের প্রথম পাতার জেরক্স।</li><li>শেষ ক্লাস পাশ করা রেজাল্টের জেরক্স।</li><li>SC / ST সার্টিফিকেটের জেরক্স।</li><li>ইনকাম সার্টিফিকেটের জেরক্স।</li><li>মোবাইল নাম্বার।</li></ol><p><b>শুধুমাত্র SC / ST STUDENTS OF CLASS V, VI, VII AND VIII ONLY</b></p></div><a class="linkrow" href="https://drive.google.com/file/d/15Bc-2qFYVbsIhij2wPQU3HM850LV0JEL/view?usp=sharing" target="_blank" rel="noopener"><span class="symbol">📄</span><span><strong>SHIKSHASHREE FORM DOWNLOAD</strong><small>Download the application form</small></span><span class="arrow">↗</span></a>';
+ document.getElementById('detailLinks').innerHTML='<div class="shiksha-card"><div class="shiksha-eligibility">এই বৃত্তি শুধুমাত্র পঞ্চম থেকে অষ্টম শ্রেণির SC ও ST শিক্ষার্থীদের জন্য প্রযোজ্য।</div><h3>📋 যে যে ডকুমেন্ট ফর্ম এর সাথে জমা দিতে হবে</h3><ol><li>স্কুল আই কার্ডের জেরক্স।</li><li>স্কুলের ভর্তির রসিদ-এর জেরক্স।</li><li>আধার কার্ডের জেরক্স।</li><li>ব্যাঙ্ক একাউন্টের প্রথম পাতার জেরক্স।</li><li>শেষ ক্লাস পাশ করা রেজাল্টের জেরক্স।</li><li>SC / ST সার্টিফিকেটের জেরক্স।</li><li>ইনকাম সার্টিফিকেটের জেরক্স।</li><li>মোবাইল নাম্বার।</li></ol></div><a class="linkrow shiksha-download" href="https://drive.google.com/file/d/15Bc-2qFYVbsIhij2wPQU3HM850LV0JEL/view?usp=sharing" target="_blank" rel="noopener"><span class="symbol">📄</span><span><strong>SHIKSHASHREE FORM DOWNLOAD</strong><small>Download the application form</small></span><span class="arrow">↗</span></a>';
 }
 
 function openGroup(key){
