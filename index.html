@@ -66,8 +66,8 @@
 .glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .glance-item{padding:13px 11px;border-radius:14px;background:linear-gradient(145deg,#fff,#f8fcfa);border:1px solid #dce8e0;min-width:0;box-shadow:0 3px 10px #123b320c;text-align:center}
 .glance-item b{display:block;font-size:20px;color:#1b5b49;line-height:1.2;font-weight:900}.glance-item small{display:block;color:#4e6258;font-size:12px;font-weight:700;margin-top:6px;line-height:1.35}
-.glance-staff{margin-top:11px;padding:14px;border-radius:14px;background:linear-gradient(110deg,#dff2e8,#e9e5fb,#fff0d9);color:#244b3c;font-size:15px;font-weight:800;line-height:1.9;border:1px solid #d5e5dc;text-align:center}
-.glance-staff strong{font-size:15px;display:block;margin-bottom:3px;color:#174b3a;letter-spacing:.4px}
+.glance-staff{margin-top:11px;padding:14px;border-radius:14px;background:linear-gradient(110deg,#dff2e8,#e9e5fb,#fff0d9);color:#244b3c;font-size:14px;font-weight:700;line-height:1.75;border:1px solid #d5e5dc;text-align:center}
+.glance-staff strong{font-size:20px;font-weight:700;text-transform:none;display:block;margin-bottom:5px;color:#174b3a;letter-spacing:.2px;line-height:1.25}
 .kny-instructions{background:linear-gradient(145deg,#fffdf4,#f0f7ef);border:1px solid #e5e4ca;border-radius:14px;padding:14px;margin-bottom:14px;color:#263a30}
 .kny-instructions h3{font-size:14px;color:#174c3a;margin:0 0 9px}.kny-instructions p,.kny-instructions li{font-size:12px;line-height:1.55}.kny-instructions ol{padding-left:20px;margin:7px 0}.kny-instructions a{color:#17634b;font-weight:700}
 /* Bright, student-friendly Shikshashree section */
@@ -94,8 +94,8 @@
 .glance-item{padding:8px 6px;border-radius:10px;min-height:62px;display:flex;flex-direction:column;justify-content:center}
 .glance-item b{font-size:16px;line-height:1.15}
 .glance-item small{font-size:10px;margin-top:3px;line-height:1.2}
-.glance-staff{margin-top:7px;padding:8px 6px;border-radius:10px;font-size:11px;line-height:1.55}
-.glance-staff strong{font-size:11px;margin-bottom:2px;letter-spacing:.25px}
+.glance-staff{margin-top:7px;padding:8px 6px;border-radius:10px;font-size:12px;line-height:1.5}
+.glance-staff strong{font-size:17px;font-weight:700;text-transform:none;margin-bottom:4px;letter-spacing:.2px;line-height:1.25}
 @media(min-width:560px){.glance-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.glance-item{min-height:68px}}
 /* Brighter school-building photo with a restrained dark veil for legible white text */
 .hero{background-image:linear-gradient(120deg,rgba(8,42,33,.52),rgba(18,82,57,.40)),url('https://drive.google.com/thumbnail?id=1ZLU0dn-iNNSYe0Cj_h0TeaJ_t4b76v1W&sz=w1600');background-position:center 42%;background-size:cover;background-repeat:no-repeat;text-shadow:0 1px 3px rgba(0,0,0,.55)}
@@ -115,7 +115,7 @@
 #home .glance-item{background:linear-gradient(145deg,#fff 0%,#f5fffb 100%);border-color:#cce9df;box-shadow:0 3px 9px rgba(33,91,75,.10)}
 #home .glance-item b{color:#087e68}
 #home .glance-staff{background:linear-gradient(105deg,#c9f3df,#d9eaff,#ffe2c7);border-color:#b9dfd4;color:#174c43}
-#home .glance-staff strong{color:#075d4c}
+#home .glance-staff strong{font-size:15px;font-weight:700;text-transform:none;color:#075d4c}
 #home main{background:transparent}
 #home .section-title{color:#174f78;font-weight:900}
 #home .search{border:1.5px solid #b9dfe4;background:#fff;box-shadow:0 3px 12px rgba(39,113,128,.08)}
@@ -132,6 +132,7 @@
 #home .tile:active{filter:brightness(.97)}
 #home footer{color:#55716a}
 
+.glance-staff strong{text-transform:none;font-size:15px;font-weight:700;letter-spacing:0}.glance-staff div{font-size:14px;line-height:1.55;font-weight:600}
 </style></head>
 <body>
 <div id="appLogin" style="position:fixed;inset:0;z-index:1000;background:#f3f6f4;display:flex;align-items:center;justify-content:center;padding:20px">
@@ -145,7 +146,7 @@
  </div>
 </div>
 
-<div id="home"><header class="hero"><div class="top"><img class="logo" src="icon-192.png" alt="Hansra High School logo"><div style="flex:1"><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div><button class="btn secondary" id="appLogoutBtn" type="button" style="padding:9px 10px;font-size:11px">Logout</button></div><p class="welcome" id="homeIdentity">Welcome to the digital campus of Hansra High School.</p></header><section class="at-glance"><div class="glance-card"><div class="glance-head"><h2>SCHOOL INFO AT A GLANCE</h2><span>ESTABLISHED 1960</span></div><div class="glance-grid"><div class="glance-item"><b>V–XII</b><small>Classes</small></div><div class="glance-item"><b>1834+</b><small>Students</small></div><div class="glance-item"><b>Science & Humanities</b><small>Higher Secondary Streams</small></div><div class="glance-item"><b>60+</b><small>Years of Service</small></div></div><div class="glance-staff"><strong>STAFF STRENGTH</strong><div>AHM / TIC – 01 &nbsp; · &nbsp; AT – 21 &nbsp; · &nbsp; PT – 04</div><div>ICTI – 01 &nbsp; · &nbsp; VT – 02 &nbsp; · &nbsp; GR.D – 01</div></div></div></section><main>
+<div id="home"><header class="hero"><div class="top"><img class="logo" src="icon-192.png" alt="Hansra High School logo"><div style="flex:1"><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div><button class="btn secondary" id="appLogoutBtn" type="button" style="padding:9px 10px;font-size:11px">Logout</button></div><p class="welcome" id="homeIdentity">Welcome to the digital campus of Hansra High School.</p></header><section class="at-glance"><div class="glance-card"><div class="glance-head"><h2>SCHOOL INFO AT A GLANCE</h2><span>ESTABLISHED 1960</span></div><div class="glance-grid"><div class="glance-item"><b>V–XII</b><small>Classes</small></div><div class="glance-item"><b>1834+</b><small>Students</small></div><div class="glance-item"><b>Science & Humanities</b><small>Higher Secondary Streams</small></div><div class="glance-item"><b>60+</b><small>Years of Service</small></div></div><div class="glance-staff"><strong>Staff Strength</strong><div>AHM cum TIC – 01 &nbsp; · &nbsp; Assistant Teacher – 21 &nbsp; · &nbsp; Para Teacher – 04</div><div>ICT Instructor – 01 &nbsp; · &nbsp; Vocational Trainer – 02 &nbsp; · &nbsp; GR.D – 01</div></div></div></section><main>
 <h2 class="section-title">
   School Services<br>
   <span style="color:red; font-size:11px; font-style:italic;">
@@ -164,7 +165,7 @@
 <button class="tile" data-open="management"><span class="symbol">🏫</span><strong>Management</strong><small>School administration information</small></button>
 <button class="tile" data-open="icard-soon"><span class="symbol">🪪</span><strong>I-CARD</strong><small>COMING SOON</small></button>
 <button class="tile" data-open="find-details-soon"><span class="symbol">🔎</span><strong>FIND YOUR DETAILS</strong><small>COMING SOON</small></button>
-<button class="tile" id="marksEntryTile" data-open="marks-soon" style="display:none"><span class="symbol">📝</span><strong>MARKS ENTRY PORTAL</strong><small>For Authorized Staff Only · COMING SOON</small></button>
+
 <button class="tile" data-open="help"><span class="symbol">✦</span><strong>HHS AI Help Desk</strong><small>School-related assistance</small></button>
 <button class="tile" data-group="scholarships"><span class="symbol">✦</span><strong>Scholarships</strong><small>Kanyashree, NSP, SHIKSHASHREE</small></button>
 <button class="tile" data-open="miscellaneous"><span class="symbol">🗂️</span><strong>Miscellaneous</strong><small>(Routine / Seat Arrangement / Forms / Other Downloads / Study Materials / Others)</small></button>
@@ -293,9 +294,10 @@ const HHS_LEAVE_ORDERS_API_URL='https://script.google.com/macros/s/AKfycbzvTYT6X
 function openStaffSection(){
  hideAll();home.style.display='none';detail.classList.add('active');detail.setAttribute('aria-hidden','false');
  document.getElementById('detailTitle').textContent='Staff Section';
- document.getElementById('detailLinks').innerHTML='<div class="staff-menu"><button type="button" class="linkrow" id="staffPortalLink"><span class="symbol">👩‍🏫</span><span><strong>STAFF PORTAL</strong><small>Open the existing Staff Portal</small></span><span class="arrow">›</span></button><button type="button" class="linkrow" id="staffPfLink"><span class="symbol">💼</span><span><strong>KNOW YOUR PF DETAILS</strong><small>WBIFMS Employee Login</small></span><span class="arrow">›</span></button><button type="button" class="linkrow" id="staffLeaveLink"><span class="symbol">📜</span><span><strong>LEAVE RULES / GOVT. ORDERS</strong><small>Latest circulars and orders from a separate Google Sheet</small></span><span class="arrow">›</span></button></div>';
+ document.getElementById('detailLinks').innerHTML='<div class="staff-menu"><button type="button" class="linkrow" id="staffPortalLink"><span class="symbol">👩‍🏫</span><span><strong>STAFF PORTAL</strong><small>Open the existing Staff Portal</small></span><span class="arrow">›</span></button><button type="button" class="linkrow" id="staffMarksEntryLink"><span class="symbol">📝</span><span><strong>MARKS ENTRY PORTAL</strong><small>For authorized staff</small></span><span class="arrow">›</span></button><button type="button" class="linkrow" id="staffPfLink"><span class="symbol">💼</span><span><strong>KNOW YOUR PF DETAILS</strong><small>WBIFMS Employee Login · Opens external site</small></span><span class="arrow">↗</span></button><button type="button" class="linkrow" id="staffLeaveLink"><span class="symbol">📜</span><span><strong>LEAVE RULES / GOVT. ORDERS</strong><small>Latest circulars and orders from a separate Google Sheet</small></span><span class="arrow">›</span></button></div>';
  document.getElementById('staffPortalLink').addEventListener('click',()=>openPage(URLS.staff,'Staff Portal'));
- document.getElementById('staffPfLink').addEventListener('click',()=>openPage(HHS_PF_DETAILS_URL,'KNOW YOUR PF DETAILS'));
+ document.getElementById('staffMarksEntryLink').addEventListener('click',()=>alert('Marks Entry Portal link has not been added yet.'));
+ document.getElementById('staffPfLink').addEventListener('click',()=>openExternalService(HHS_PF_DETAILS_URL));
  document.getElementById('staffLeaveLink').addEventListener('click',openLeaveOrders);
 }
 function openLeaveOrders(){
@@ -658,7 +660,6 @@ function unlockApp(user){
  currentName=user.user_metadata?.full_name||user.email?.split('@')[0]||'User';
  $('appLogin').style.display='none';
  $('homeIdentity').textContent=isAdmin()?'School Admin':'User - '+currentName;
- $('marksEntryTile').style.display=isAuthorizedMarksStaff(user)?'':'none';
  $('staffSectionTile').style.display=isAuthorizedMarksStaff(user)?'':'none';
  $('chatIdentity').textContent='Signed in as '+user.email;
  $('chatVerificationTag').textContent=isAdmin()?'SCHOOL ADMIN VERIFIED':'EMAIL VERIFIED';
@@ -668,7 +669,6 @@ function lockApp(){
  $('appOtpArea').classList.add('hidden');
  $('appLoginOtp').value='';
  currentUser=null;
- if($('marksEntryTile'))$('marksEntryTile').style.display='none';
  if($('staffSectionTile'))$('staffSectionTile').style.display='none';
  selectedStudentId='';
  if(chatChannel){supabase.removeChannel(chatChannel);chatChannel=null}
