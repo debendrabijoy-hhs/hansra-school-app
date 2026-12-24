@@ -94,14 +94,6 @@
 .glance-item{padding:8px 6px;border-radius:10px;min-height:62px;display:flex;flex-direction:column;justify-content:center}
 .glance-item b{font-size:16px;line-height:1.15}
 .glance-item small{font-size:10px;margin-top:3px;line-height:1.2}
-.glance-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px;align-items:stretch}.glance-staff{margin-top:0;padding:8px 6px;border-radius:10px;font-size:10px;line-height:1.2;min-width:0;background:linear-gradient(145deg,#fff 0%,#f8fcfa 100%);border:1px solid #dce8e0;box-shadow:0 3px 10px #123b320c;color:#4e6258}
-.glance-staff strong{font-size:16px;font-weight:900;text-transform:none;margin-bottom:4px;letter-spacing:0;line-height:1.15;color:#1b5b49}
-/* Compact Staff Count and Room Count panels */
-.glance-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px;align-items:stretch}
-.glance-staff .staff-strength-grid,.glance-staff .room-count-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;margin-top:2px;color:#000;font-size:9px;font-weight:700;line-height:1.08;text-transform:uppercase}
-.glance-staff .staff-strength-grid>div,.glance-staff .room-count-grid>div{min-width:0;text-align:center;overflow-wrap:anywhere}
-@media(min-width:560px){.glance-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.glance-staff .staff-strength-grid,.glance-staff .room-count-grid{font-size:10px;gap:3px 7px}}
-@media(max-width:380px){.glance-counts{gap:5px}.glance-staff{padding:7px 4px}.glance-staff strong{font-size:15px}.glance-staff .staff-strength-grid,.glance-staff .room-count-grid{font-size:8px;gap:2px 2px}}
 @media(min-width:560px){.glance-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.glance-item{min-height:68px}}
 /* Brighter school-building photo with a restrained dark veil for legible white text */
 .hero{background-image:linear-gradient(120deg,rgba(8,42,33,.52),rgba(18,82,57,.40)),url('https://drive.google.com/thumbnail?id=1ZLU0dn-iNNSYe0Cj_h0TeaJ_t4b76v1W&sz=w1600');background-position:center 42%;background-size:cover;background-repeat:no-repeat;text-shadow:0 1px 3px rgba(0,0,0,.55)}
@@ -120,8 +112,6 @@
 #home .glance-head span{background:#ffe08a;color:#75500b;border:1px solid #f4ce63}
 #home .glance-item{background:linear-gradient(145deg,#fff 0%,#f5fffb 100%);border-color:#cce9df;box-shadow:0 3px 9px rgba(33,91,75,.10)}
 #home .glance-item b{color:#087e68}
-#home .glance-staff{background:linear-gradient(105deg,#c9f3df,#d9eaff,#ffe2c7);border-color:#b9dfd4;color:#174c43}
-#home .glance-staff strong{font-size:15px;font-weight:700;text-transform:none;color:#075d4c}
 #home main{background:transparent}
 #home .section-title{color:#174f78;font-weight:900}
 #home .search{border:1.5px solid #b9dfe4;background:#fff;box-shadow:0 3px 12px rgba(39,113,128,.08)}
@@ -152,7 +142,7 @@
  </div>
 </div>
 
-<div id="home"><header class="hero"><div class="top"><img class="logo" src="icon-192.png" alt="Hansra High School logo"><div style="flex:1"><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div><button class="btn secondary" id="appLogoutBtn" type="button" style="padding:9px 10px;font-size:11px">Logout</button></div><p class="welcome" id="homeIdentity">Welcome to the digital campus of Hansra High School.</p></header><section class="at-glance"><div class="glance-card"><div class="glance-head"><h2>SCHOOL INFO AT A GLANCE</h2><span>ESTABLISHED 1960</span></div><div class="glance-grid"><div class="glance-item"><b>V–XII</b><small>Classes</small></div><div class="glance-item"><b>1834+</b><small>Students</small></div><div class="glance-item"><b>Science & Humanities</b><small>Higher Secondary Streams</small></div><div class="glance-item"><b>60+</b><small>Years of Service</small></div></div><div class="glance-counts"><div class="glance-staff"><strong>Staff Count</strong><div class="staff-strength-grid"><div>AHM CUM TIC – 01</div><div>AT – 21</div><div>PT – 04</div><div>ICT INSTRUCTOR – 01</div><div>VT – 02</div><div>GR.D. STAFF – 01</div></div></div><div class="glance-staff"><strong>Room Count</strong><div class="room-count-grid"><div>HOI ROOM – 01</div><div>OFFICE ROOM – 01</div><div>STAFF ROOM – 02</div><div>LABORATORY – 06</div><div>CLASSROOM – 15</div></div></div></div></div></section><main>
+<div id="home"><header class="hero"><div class="top"><img class="logo" src="icon-192.png" alt="Hansra High School logo"><div style="flex:1"><h1>HANSRA HIGH SCHOOL</h1><div class="sub">Official School Mobile App</div></div><button class="btn secondary" id="appLogoutBtn" type="button" style="padding:9px 10px;font-size:11px">Logout</button></div><p class="welcome" id="homeIdentity">Welcome to the digital campus of Hansra High School.</p></header><section class="at-glance"><div class="glance-card"><div class="glance-head"><h2>SCHOOL INFO AT A GLANCE</h2><span>ESTABLISHED 1960</span></div><div class="glance-grid"><div class="glance-item"><b>V–XII</b><small>Classes</small></div><div class="glance-item"><b>1834+</b><small>Students</small></div><div class="glance-item"><b>Science & Humanities</b><small>Higher Secondary Streams</small></div><div class="glance-item"><b>60+</b><small>Years of Service</small></div></div></div></div></section><main>
 <h2 class="section-title">
   School Services<br>
   <span style="color:red; font-size:11px; font-style:italic;">
